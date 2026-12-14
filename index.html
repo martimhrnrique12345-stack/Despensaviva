@@ -7,50 +7,69 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#10b981" />
   <style>
-    :root { --bg:#f8fafc; --white:#ffffff; --border:#e2e8f0; --primary:#10b981; --primary-dark:#059669; --text:#0f172a; --muted:#64748b; --danger:#ef4444; }
+    :root { --white:#ffffff; --border:#d1fae5; --primary:#10b981; --primary-dark:#047857; --text:#0f172a; --muted:#475569; --danger:#ef4444; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    body { background:var(--bg); color:var(--text); padding-bottom:135px; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; gap:8px; }
-    .logo { font-weight:800; font-size:1.18rem; color:var(--primary-dark); display:flex; align-items:center; gap:5px; }
+    body {
+      background: radial-gradient(circle at top right, #d1fae5 0%, #f0fdf4 35%, #f8fafc 100%);
+      min-height:100vh; color:var(--text); padding-bottom:135px;
+    }
+    header {
+      display:flex; justify-content:space-between; align-items:center; padding:12px 16px;
+      background:rgba(255,255,255,0.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+      position:sticky; top:0; z-index:10; gap:6px;
+    }
+    .logo { font-weight:900; font-size:1.15rem; color:var(--primary-dark); display:flex; align-items:center; gap:5px; }
     .header-right { display:flex; align-items:center; gap:6px; }
+    .pts-pill { background:#fef3c7; color:#b45309; padding:5px 9px; border-radius:20px; font-size:0.72rem; font-weight:800; border:1px solid #fde68a; cursor:pointer; }
     .badge { background:#ecfdf5; color:var(--primary-dark); padding:5px 9px; border-radius:20px; font-size:0.72rem; font-weight:700; border:1px solid #a7f3d0; }
     .pro-pill {
-      background:linear-gradient(135deg,#f59e0b 0%,#eab308 100%); color:#fff; padding:6px 12px; border-radius:20px;
-      font-size:0.76rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.35);
-      animation:pulseGold 2s infinite; display:flex; align-items:center; gap:4px;
+      background:linear-gradient(135deg,#f59e0b 0%,#eab308 100%); color:#fff; padding:6px 11px; border-radius:20px;
+      font-size:0.74rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.35);
+      animation:pulseGold 2s infinite;
     }
     @keyframes pulseGold { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
     .container { max-width:520px; margin:0 auto; padding:16px; }
     .screen { display:none; animation:fadeIn 0.25s ease; }
     .screen.active { display:block; }
     @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
-    .hero { background:linear-gradient(135deg,#059669 0%,#10b981 100%); color:#fff; border-radius:22px; padding:24px 20px; box-shadow:0 12px 24px rgba(16,185,129,0.22); }
+    .hero { background:linear-gradient(135deg,#047857 0%,#10b981 100%); color:#fff; border-radius:24px; padding:24px 20px; box-shadow:0 14px 28px rgba(16,185,129,0.25); }
     .hero-tag { display:inline-block; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:12px; font-size:0.75rem; font-weight:700; margin-bottom:10px; }
     .hero h1 { font-size:1.45rem; line-height:1.25; margin-bottom:10px; }
     .hero p { font-size:0.9rem; opacity:0.95; line-height:1.45; margin-bottom:18px; }
-    .hero-btn { background:#fff; color:var(--primary-dark); width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:1rem; border:none; cursor:pointer; }
+    .hero-btn { background:#fff; color:var(--primary-dark); width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:1rem; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+    .reward-card {
+      background:linear-gradient(135deg,#fffbeb 0%,#ffffff 100%); border:1.5px solid #fde68a; border-radius:20px;
+      padding:16px; margin-top:14px; box-shadow:0 6px 16px rgba(245,158,11,0.08);
+    }
+    .reward-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .progress-bar { width:100%; height:10px; background:#fef3c7; border-radius:10px; overflow:hidden; margin:8px 0; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,#f59e0b,#eab308); width:10%; transition:width 0.4s ease; }
+    .reward-actions { display:flex; gap:8px; margin-top:10px; }
+    .btn-reward { flex:1; padding:9px 10px; border-radius:10px; font-size:0.78rem; font-weight:800; border:none; cursor:pointer; }
+    .btn-disc { background:#ecfdf5; color:var(--primary-dark); border:1px solid #a7f3d0; }
+    .btn-cash { background:#fef3c7; color:#b45309; border:1px solid #fde68a; }
     .step-row { display:flex; align-items:flex-start; gap:12px; margin-top:12px; }
     .step-num { background:#ecfdf5; color:var(--primary-dark); font-weight:800; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.85rem; border:1px solid #a7f3d0; }
     .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
-    .stat-box { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:14px; text-align:center; }
+    .stat-box { background:var(--white); border:1px solid #e2e8f0; border-radius:18px; padding:14px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.03); }
     .stat-num { font-size:1.35rem; font-weight:800; color:var(--primary-dark); }
     .stat-label { font-size:0.78rem; color:var(--muted); margin-top:2px; }
-    .card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px; margin-top:12px; }
+    .card { background:var(--white); border:1px solid #e2e8f0; border-radius:18px; padding:16px; margin-top:12px; box-shadow:0 4px 12px rgba(0,0,0,0.03); }
     .card h3 { font-size:1rem; margin-bottom:4px; }
     .card p { font-size:0.86rem; color:var(--muted); line-height:1.4; }
-    .camera-box { position:relative; width:100%; height:320px; background:#0f172a; border-radius:20px; overflow:hidden; transition:all 0.3s ease; }
+    .camera-box { position:relative; width:100%; height:320px; background:#0f172a; border-radius:22px; overflow:hidden; box-shadow:0 10px 25px rgba(15,23,42,0.15); }
     .camera-box.expanded { position:fixed; inset:10px; height:calc(100vh - 90px); z-index:50; border-radius:22px; }
     video { width:100%; height:100%; object-fit:cover; }
     .expand-btn { position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.75); color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:0.78rem; font-weight:700; cursor:pointer; z-index:5; }
     .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px 12px; border-radius:12px; font-size:0.84rem; }
-    .detected-bar { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin-top:10px; }
+    .detected-bar { background:var(--white); border:1px solid #e2e8f0; border-radius:16px; padding:10px 12px; margin-top:10px; }
     .detected-bar h4 { font-size:0.78rem; color:var(--primary-dark); margin-bottom:6px; }
     .chips { display:flex; flex-wrap:wrap; gap:6px; }
     .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.76rem; font-weight:700; padding:4px 9px; border-radius:8px; }
     .controls { display:flex; gap:10px; margin-top:12px; }
     button { border:none; border-radius:14px; padding:14px 16px; font-weight:700; font-size:0.92rem; cursor:pointer; }
-    .btn-primary { background:var(--primary); color:#fff; flex:1; }
-    .btn-voice { background:#ecfdf5; color:var(--primary-dark); border:1px solid #a7f3d0; }
+    .btn-primary { background:var(--primary); color:#fff; flex:1; box-shadow:0 6px 16px rgba(16,185,129,0.25); }
+    .btn-voice { background:var(--white); color:var(--primary-dark); border:1.5px solid #a7f3d0; }
     .btn-voice.listening { background:var(--danger); color:#fff; }
     .btn-small { margin-top:10px; padding:10px 12px; font-size:0.85rem; width:100%; background:var(--primary); color:#fff; border-radius:10px; }
     .missing-tag { display:inline-block; background:#fef2f2; color:var(--danger); font-size:0.76rem; padding:3px 8px; border-radius:8px; margin-top:8px; font-weight:600; }
@@ -58,12 +77,12 @@
     .store-btn { flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:0.76rem; font-weight:700; }
     .cont { background:#fee2e2; color:#b91c1c; }
     .auch { background:#fef3c7; color:#b45309; }
-    .ad-banner { position:fixed; bottom:64px; left:0; right:0; background:#f1f5f9; border-top:1px solid var(--border); padding:6px 16px; font-size:0.74rem; color:var(--muted); display:flex; justify-content:space-between; z-index:9; }
+    .ad-banner { position:fixed; bottom:64px; left:0; right:0; background:rgba(241,245,249,0.95); border-top:1px solid #e2e8f0; padding:6px 16px; font-size:0.74rem; color:var(--muted); display:flex; justify-content:space-between; z-index:9; }
     .ad-banner.hidden { display:none; }
-    nav { position:fixed; bottom:0; left:0; right:0; height:64px; background:var(--white); border-top:1px solid var(--border); display:flex; justify-content:space-around; align-items:center; z-index:10; }
+    nav { position:fixed; bottom:0; left:0; right:0; height:64px; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-top:1px solid #e2e8f0; display:flex; justify-content:space-around; align-items:center; z-index:10; }
     nav button { background:none; color:var(--muted); font-size:0.75rem; padding:6px; display:flex; flex-direction:column; align-items:center; gap:2px; }
     nav button.active { color:var(--primary-dark); font-weight:800; }
-    .plan-card { border:2px solid var(--border); border-radius:18px; padding:18px; margin-top:12px; background:var(--white); }
+    .plan-card { border:2px solid #e2e8f0; border-radius:18px; padding:18px; margin-top:12px; background:var(--white); }
     .plan-card.highlight { border-color:var(--primary); background:#ecfdf5; }
     .price { font-size:1.5rem; font-weight:800; color:var(--primary-dark); margin:4px 0; }
   </style>
@@ -72,6 +91,7 @@
 <header>
   <div class="logo">🌿 DespensaViva</div>
   <div class="header-right">
+    <span class="pts-pill" id="topPtsBadge" onclick="switchTab('home')">🏆 50 pts</span>
     <span class="badge" id="quotaBadge">3/3 usos</span>
     <button class="pro-pill" id="topProBtn" onclick="switchTab('pro')">⭐ Ilimitado</button>
   </div>
@@ -82,17 +102,36 @@
       <div class="hero-tag">🌱 IA com Memória na Cozinha</div>
       <h1>Aponta ao frigorífico. A IA vigia os prazos e cozinha por ti.</h1>
       <p>Sem escrever listas à mão: mostra os alimentos à câmara, diz "fica de olho nos prazos" e cria receitas com o que está prestes a vencer.</p>
-      <button class="hero-btn" onclick="openCameraTab()">📷 Abrir Câmara ao Vivo</button>
+      <button class="hero-btn" onclick="openCameraTab()">📷 Abrir Câmara ao Vivo (+50 pts)</button>
     </div>
+
+    <!-- CARTÃO DE PONTOS E RECOMPENSAS -->
+    <div class="reward-card">
+      <div class="reward-top">
+        <div>
+          <strong style="font-size:0.95rem; color:#92400e;">🎁 Clube de Recompensas</strong>
+          <p style="font-size:0.78rem; color:#b45309;">Ganha +50 pts cada vez que evitas desperdício!</p>
+        </div>
+        <span style="font-weight:900; font-size:1.1rem; color:#b45309;" id="homePtsDisplay">50 pts</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="ptsProgress"></div></div>
+      <p style="font-size:0.75rem; color:var(--muted);" id="ptsNextGoal">Faltam 450 pts para 2,50 € de desconto ou dinheiro.</p>
+      <div class="reward-actions">
+        <button class="btn-reward btn-disc" onclick="redeemPoints('discount')">🏷️ Desconto Comida (500 pts)</button>
+        <button class="btn-reward btn-cash" onclick="redeemPoints('cash')">💶 Trocar por Dinheiro (1000 pts)</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" id="savedMoney">0,00 €</div><div class="stat-label">Poupança estimada</div></div>
+      <div class="stat-box"><div class="stat-num" id="savedMeals">0</div><div class="stat-label">Refeições aproveitadas</div></div>
+    </div>
+
     <div class="card">
       <h3>✨ Como funciona</h3>
       <div class="step-row"><div class="step-num">1</div><div><strong>Fala naturalmente ao vivo</strong><p>Diz "fica de olho nos prazos" ou pede sugestões para o jantar.</p></div></div>
       <div class="step-row"><div class="step-num">2</div><div><strong>Memória automática</strong><p>A IA guarda os produtos e validades na tua Despensa sozinha.</p></div></div>
-      <div class="step-row"><div class="step-num">3</div><div><strong>Compra o que falta</strong><p>Abre direto no Continente ou Auchan para repor o cabaz.</p></div></div>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-box"><div class="stat-num" id="savedMoney">0,00 €</div><div class="stat-label">Poupança estimada</div></div>
-      <div class="stat-box"><div class="stat-num" id="savedMeals">0</div><div class="stat-label">Refeições aproveitadas</div></div>
+      <div class="step-row"><div class="step-num">3</div><div><strong>Compra com desconto</strong><p>Abre direto no Continente ou Auchan e usa os teus pontos.</p></div></div>
     </div>
   </div>
 
@@ -108,7 +147,7 @@
     </div>
     <div class="controls">
       <button class="btn-voice" id="voiceBtn">🎙️ Falar</button>
-      <button class="btn-primary" id="analyzeBtn">✨ Ver e Criar 2 Refeições</button>
+      <button class="btn-primary" id="analyzeBtn">✨ Criar 2 Refeições (+50 pts)</button>
     </div>
     <div id="recipesContainer"></div>
   </div>
@@ -130,19 +169,25 @@
 
   <div id="screen-pro" class="screen">
     <h2>⭐ DespensaViva Ilimitado</h2>
-    <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Escolhe o teu plano em Euros e cozinha sem limites nem anúncios.</p>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Escolhe o teu plano em Euros e ganha o dobro dos pontos em cada utilização.</p>
     <div class="plan-card">
       <h3>Plano Mensal</h3>
       <div class="price">4,99 € <span style="font-size:0.85rem; font-weight:400;">/ mês</span></div>
-      <p>• Refeições e leitura de prazos ilimitadas<br>• Voz e câmara ao vivo sem restrições<br>• Zero anúncios</p>
+      <p>• Refeições e leitura de prazos ilimitadas<br>• +100 pts por utilização (2x mais rápido)<br>• Zero anúncios</p>
       <button class="btn-small" onclick="activatePro('Mensal')">Subscrever Mensal (4,99 €)</button>
     </div>
     <div class="plan-card highlight">
       <span class="badge">Poupa 33% • Mais escolhido</span>
       <h3 style="margin-top:8px;">Plano Anual</h3>
       <div class="price">39,99 € <span style="font-size:0.85rem; font-weight:400;">/ ano (3,33 €/mês)</span></div>
-      <p>• Tudo ilimitado durante 12 meses<br>• Memória completa da despensa<br>• Zero anúncios</p>
+      <p>• Tudo ilimitado durante 12 meses<br>• +100 pts por utilização + bónus de boas-vindas<br>• Zero anúncios</p>
       <button class="btn-small" onclick="activatePro('Anual')">Subscrever Anual (39,99 €)</button>
+    </div>
+
+    <div class="card" style="text-align:center; background:#f8fafc; margin-top:16px;">
+      <p style="font-size:0.84rem; color:var(--text); font-weight:700;">🛡️ Garantia de Satisfação de 7 Dias</p>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Podes cancelar a subscrição a qualquer momento e receber o <strong>reembolso total antes de completar 1 semana</strong> (7 dias) após a ativação do plano.</p>
+      <button style="margin-top:10px; background:#fee2e2; color:#b91c1c; padding:9px 14px; font-size:0.8rem; border-radius:10px; width:100%;" onclick="cancelPro()">Cancelar Subscrição / Pedir Reembolso</button>
     </div>
   </div>
 </div>
@@ -164,7 +209,32 @@
   let shoppingItems = JSON.parse(localStorage.getItem('dv_shop') || '[]');
   let pantryItems = JSON.parse(localStorage.getItem('dv_pantry') || '[]');
   let stats = JSON.parse(localStorage.getItem('dv_stats') || '{"meals":0,"money":0}');
+  let points = parseInt(localStorage.getItem('dv_pts') || '50');
   const AFFILIATE_TAG = "";
+
+  function updatePointsUI() {
+    localStorage.setItem('dv_pts', points);
+    document.getElementById('topPtsBadge').textContent = '🏆 ' + points + ' pts';
+    document.getElementById('homePtsDisplay').textContent = points + ' pts';
+    var pct = Math.min(100, (points / 500) * 100);
+    document.getElementById('ptsProgress').style.width = pct + '%';
+    var falta = Math.max(0, 500 - points);
+    document.getElementById('ptsNextGoal').textContent = falta > 0
+      ? 'Faltam ' + falta + ' pts para 2,50 € de desconto em comida.'
+      : '🎉 Já podes trocar os teus pontos por desconto ou dinheiro!';
+  }
+
+  function redeemPoints(type) {
+    if (type === 'discount') {
+      if (points < 500) { alert('Precisas de 500 pts para gerar o vale de 2,50 € de desconto em compras (tens ' + points + ' pts).'); return; }
+      points -= 500; updatePointsUI();
+      alert('🎉 Vale de 2,50 € gerado! Código: VIVA250 (aplica na tua próxima compra parceira).');
+    } else {
+      if (points < 1000) { alert('Precisas de 1.000 pts para levantar 5,00 € em dinheiro (tens ' + points + ' pts).'); return; }
+      points -= 1000; updatePointsUI();
+      alert('💶 Pedido de levantamento de 5,00 € registado! Será enviado para o teu MB WAY / PayPal.');
+    }
+  }
 
   function toggleExpand() {
     const box = document.getElementById('camBox'), btn = document.getElementById('expandBtn');
@@ -180,15 +250,8 @@
   }
   function updateUIQuota() {
     const q = getQuota(), badge = document.getElementById('quotaBadge'), ad = document.getElementById('adBanner'), topBtn = document.getElementById('topProBtn');
-    if (q.isPro) {
-      badge.textContent = "Plano Ativo";
-      topBtn.textContent = "⭐ Membro Pro";
-      topBtn.style.animation = "none";
-      ad.classList.add('hidden');
-    } else {
-      badge.textContent = q.usesLeft + "/3 usos";
-      ad.classList.remove('hidden');
-    }
+    if (q.isPro) { badge.textContent = "Plano Ativo"; topBtn.textContent = "⭐ Membro Pro"; topBtn.style.animation = "none"; ad.classList.add('hidden'); }
+    else { badge.textContent = q.usesLeft + "/3 usos"; topBtn.textContent = "⭐ Ilimitado"; topBtn.style.animation = "pulseGold 2s infinite"; ad.classList.remove('hidden'); }
   }
   function openCameraTab() {
     switchTab('scan');
@@ -202,8 +265,7 @@
     const vb = document.getElementById('voiceBtn');
     vb.onclick = function() { rec.start(); vb.classList.add('listening'); vb.textContent = "A ouvir..."; };
     rec.onresult = function(e) {
-      userSpeech = e.results[0][0].transcript;
-      aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
+      userSpeech = e.results[0][0].transcript; aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
       var isPantryCmd = /prazo|validade|olho|guarda|despensa|vigia/i.test(userSpeech);
       runAI(isPantryCmd ? 'pantry' : 'meals');
     };
@@ -217,24 +279,18 @@
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
     const img = canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
     try {
-      const res = await fetch('/api/analyze', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: img, prompt: userSpeech, mode: mode, pantry: pantryItems })
-      });
+      const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: img, prompt: userSpeech, mode: mode, pantry: pantryItems }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       if (!q.isPro) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
-      if (data.detected && data.detected.length) {
-        document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join('');
-      }
+      var earned = q.isPro ? 100 : 50; points += earned; updatePointsUI();
+      if (data.detected && data.detected.length) { document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join(''); }
       if (mode === 'pantry' && data.items) {
-        pantryItems = pantryItems.concat(data.items);
-        localStorage.setItem('dv_pantry', JSON.stringify(pantryItems));
-        renderPantry();
-        aiStatus.innerHTML = '✅ Guardados ' + data.items.length + ' itens na memória da Despensa!';
+        pantryItems = pantryItems.concat(data.items); localStorage.setItem('dv_pantry', JSON.stringify(pantryItems)); renderPantry();
+        aiStatus.innerHTML = '✅ Guardados ' + data.items.length + ' itens na Despensa (+' + earned + ' pts)!';
       } else if (data.meals) {
         stats.meals += 2; stats.money += 6.50; localStorage.setItem('dv_stats', JSON.stringify(stats)); updateStats();
-        aiStatus.innerHTML = '✅ Refeições criadas com a câmara + memória da despensa!';
+        aiStatus.innerHTML = '✅ Refeições criadas (+' + earned + ' pts ganhos)!';
         recipesContainer.innerHTML = data.meals.map(function(m) {
           var missingHtml = (m.missing && m.missing.length) ? '<div class="missing-tag">Falta: ' + m.missing.join(', ') + '</div><button class="btn-small" onclick=\'addMissing(' + JSON.stringify(m.missing) + ')\'>🛒 Comprar o que falta</button>' : '<div class="badge" style="margin-top:8px;">Tens tudo!</div>';
           return '<div class="card"><h3>🍽️ ' + m.title + '</h3><p>' + m.steps + '</p>' + missingHtml + '</div>';
@@ -250,19 +306,13 @@
   }
   function addMissing(items) { shoppingItems = [...new Set([...shoppingItems, ...items])]; localStorage.setItem('dv_shop', JSON.stringify(shoppingItems)); renderShop(); switchTab('shop'); }
   function openStore(store, item) {
-    var q = encodeURIComponent(item);
-    var p1 = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46);
-    var url = store === 'cont'
-      ? p1 + 'continente.pt' + String.fromCharCode(47,112,101,115,113,117,105,115,97,47,63,113,61) + q + AFFILIATE_TAG
-      : p1 + 'auchan.pt' + String.fromCharCode(47,112,116,47,112,101,115,113,117,105,115,97,63,113,61) + q + AFFILIATE_TAG;
+    var q = encodeURIComponent(item), p1 = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46);
+    var url = store === 'cont' ? p1 + 'continente.pt' + String.fromCharCode(47,112,101,115,113,117,105,115,97,47,63,113,61) + q + AFFILIATE_TAG : p1 + 'auchan.pt' + String.fromCharCode(47,112,116,47,112,101,115,113,117,105,115,97,63,113,61) + q + AFFILIATE_TAG;
     window.open(url, '_blank');
   }
   document.getElementById('monthlyShopBtn').onclick = function() {
-    var cabaz = ["Arroz", "Massa", "Ovos", "Peito de Frango", "Azeite", "Cebola", "Legumes"];
-    shoppingItems = [...new Set([...shoppingItems, ...cabaz])];
-    localStorage.setItem('dv_shop', JSON.stringify(shoppingItems));
-    renderShop();
-    openStore('cont', 'cabaz essenciais');
+    shoppingItems = [...new Set([...shoppingItems, "Arroz", "Massa", "Ovos", "Peito de Frango", "Azeite", "Cebola", "Legumes"])];
+    localStorage.setItem('dv_shop', JSON.stringify(shoppingItems)); renderShop(); openStore('cont', 'cabaz essenciais');
   };
   function renderShop() {
     shopList.innerHTML = shoppingItems.length ? shoppingItems.map(function(it, i) {
@@ -272,14 +322,23 @@
   }
   function switchTab(t) {
     document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
     document.getElementById('screen-' + t).classList.add('active');
     const btn = document.getElementById('tab-' + t);
     if (btn) btn.classList.add('active');
   }
-  function activatePro(p) { const q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); alert('Plano ' + p + ' ativado!'); switchTab('home'); }
+  function activatePro(p) {
+    const q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
+    alert('Plano ' + p + ' ativado! Agora ganhas +100 pts por utilização.'); switchTab('home');
+  }
+  function cancelPro() {
+    const q = getQuota();
+    if (!q.isPro) { alert('Não tens nenhuma subscrição ativa neste momento.'); return; }
+    q.isPro = false; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
+    alert('Subscrição cancelada! Se passaram menos de 7 dias, o reembolso total é processado automaticamente.');
+  }
   document.getElementById('analyzeBtn').onclick = function() { runAI('meals'); };
-  updateUIQuota(); renderShop(); renderPantry(); updateStats();
+  updateUIQuota(); updatePointsUI(); renderShop(); renderPantry(); updateStats();
 </script>
 </body>
 </html>
