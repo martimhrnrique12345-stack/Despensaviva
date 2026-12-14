@@ -10,23 +10,22 @@
     :root { --white:#ffffff; --border:#d1fae5; --primary:#10b981; --primary-dark:#047857; --text:#0f172a; --muted:#475569; --danger:#ef4444; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     body { background:radial-gradient(circle at top right,#d1fae5 0%,#f0fdf4 35%,#f8fafc 100%); min-height:100vh; color:var(--text); padding-bottom:95px; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; gap:6px; }
-    .logo { font-weight:900; font-size:1.15rem; color:var(--primary-dark); display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; gap:6px; }
+    .logo { font-weight:900; font-size:1.12rem; color:var(--primary-dark); cursor:pointer; user-select:none; }
     .header-right { display:flex; align-items:center; gap:6px; }
     .pts-pill { background:#fef3c7; color:#b45309; padding:5px 9px; border-radius:20px; font-size:0.72rem; font-weight:800; border:1px solid #fde68a; cursor:pointer; }
     .badge { background:#ecfdf5; color:var(--primary-dark); padding:5px 9px; border-radius:20px; font-size:0.72rem; font-weight:700; border:1px solid #a7f3d0; }
-    .pro-pill { background:linear-gradient(135deg,#f59e0b 0%,#eab308 100%); color:#fff; padding:6px 11px; border-radius:20px; font-size:0.74rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.35); animation:pulseGold 2s infinite; }
-    @keyframes pulseGold { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+    .pro-pill { background:linear-gradient(135deg,#f59e0b 0%,#eab308 100%); color:#fff; padding:6px 11px; border-radius:20px; font-size:0.74rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.35); }
     .container { max-width:520px; margin:0 auto; padding:16px; }
-    .screen { display:none; animation:fadeIn 0.25s ease; }
+    .screen { display:none; animation:fadeIn 0.2s ease; }
     .screen.active { display:block; }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
-    .hero { background:linear-gradient(135deg,#047857 0%,#10b981 100%); color:#fff; border-radius:24px; padding:24px 20px; box-shadow:0 14px 28px rgba(16,185,129,0.25); }
-    .hero-tag { display:inline-block; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:12px; font-size:0.75rem; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:1.45rem; line-height:1.25; margin-bottom:10px; }
-    .hero p { font-size:0.9rem; opacity:0.95; line-height:1.45; margin-bottom:18px; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .hero { background:linear-gradient(135deg,#047857 0%,#10b981 100%); color:#fff; border-radius:24px; padding:22px 20px; box-shadow:0 14px 28px rgba(16,185,129,0.25); }
+    .hero h1 { font-size:1.4rem; line-height:1.25; margin:8px 0 10px; }
+    .hero p { font-size:0.88rem; opacity:0.95; line-height:1.45; margin-bottom:16px; }
     .hero-btn { background:#fff; color:var(--primary-dark); width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:1rem; border:none; cursor:pointer; }
-    .reward-card { background:linear-gradient(135deg,#fffbeb 0%,#ffffff 100%); border:1.5px solid #fde68a; border-radius:20px; padding:16px; margin-top:14px; }
+    .upgrade-banner { background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%); border:1.5px solid #f59e0b; border-radius:18px; padding:14px 16px; margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer; }
+    .reward-card { background:#fff; border:1.5px solid #fde68a; border-radius:20px; padding:16px; margin-top:14px; }
     .reward-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid #fef3c7; gap:8px; }
     .btn-redeem { background:#f59e0b; color:#fff; padding:7px 11px; border-radius:10px; font-size:0.75rem; font-weight:800; border:none; cursor:pointer; white-space:nowrap; }
     .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
@@ -36,20 +35,21 @@
     .card { background:var(--white); border:1px solid #e2e8f0; border-radius:18px; padding:16px; margin-top:12px; }
     .card h3 { font-size:1rem; margin-bottom:4px; }
     .card p { font-size:0.86rem; color:var(--muted); line-height:1.4; }
-    .timer-bar { display:flex; justify-content:space-between; align-items:center; background:#0f172a; color:#fff; padding:8px 14px; border-radius:14px; margin-bottom:10px; font-size:0.82rem; font-weight:700; }
+    .cal-badge { display:inline-block; background:#ecfdf5; color:var(--primary-dark); font-size:0.74rem; font-weight:700; padding:3px 8px; border-radius:8px; margin-bottom:6px; }
+    .timer-bar { display:flex; justify-content:space-between; align-items:center; background:#0f172a; color:#fff; padding:9px 14px; border-radius:14px; margin-bottom:10px; font-size:0.8rem; font-weight:700; }
+    .timer-bar.warn { background:#b45309; }
     .timer-bar.expired { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
-    .camera-box { position:relative; width:100%; height:300px; background:#0f172a; border-radius:22px; overflow:hidden; transition:all 0.3s ease; }
-    .camera-box.expanded { position:fixed; inset:10px; height:calc(100vh - 90px); z-index:50; border-radius:22px; }
+    .camera-box { position:relative; width:100%; height:290px; background:#0f172a; border-radius:22px; overflow:hidden; }
+    .camera-box.expanded { position:fixed; inset:10px; height:calc(100vh - 90px); z-index:50; }
     .camera-box.locked video { filter:grayscale(1) blur(6px); opacity:0.35; }
     video { width:100%; height:100%; object-fit:cover; }
     .expand-btn { position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.75); color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:0.78rem; font-weight:700; cursor:pointer; z-index:5; }
-    .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px 12px; border-radius:12px; font-size:0.84rem; }
+    .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px 12px; border-radius:12px; font-size:0.83rem; }
     .detected-bar { background:var(--white); border:1px solid #e2e8f0; border-radius:16px; padding:10px 12px; margin-top:10px; }
-    .detected-bar h4 { font-size:0.78rem; color:var(--primary-dark); margin-bottom:6px; }
-    .chips { display:flex; flex-wrap:wrap; gap:6px; }
-    .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.76rem; font-weight:700; padding:4px 9px; border-radius:8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.75rem; font-weight:700; padding:4px 9px; border-radius:8px; }
     .controls { display:flex; gap:10px; margin-top:12px; }
-    button { border:none; border-radius:14px; padding:14px 16px; font-weight:700; font-size:0.92rem; cursor:pointer; }
+    button { border:none; border-radius:14px; padding:13px 15px; font-weight:700; font-size:0.9rem; cursor:pointer; }
     button:disabled { opacity:0.45; cursor:not-allowed; }
     .btn-primary { background:var(--primary); color:#fff; flex:1; }
     .btn-voice { background:var(--white); color:var(--primary-dark); border:1.5px solid #a7f3d0; }
@@ -60,11 +60,10 @@
     .store-btn { flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:0.76rem; font-weight:700; }
     .cont { background:#fee2e2; color:#b91c1c; }
     .auch { background:#fef3c7; color:#b45309; }
-    /* Anúncio discreto no canto inferior esquerdo */
-    .corner-ad { position:fixed; bottom:72px; left:10px; background:rgba(255,255,255,0.92); border:1px solid #e2e8f0; border-radius:12px; padding:6px 10px; font-size:0.68rem; color:var(--muted); box-shadow:0 4px 10px rgba(0,0,0,0.06); z-index:9; max-width:210px; }
+    .corner-ad { position:fixed; bottom:72px; left:10px; background:rgba(255,255,255,0.94); border:1px solid #e2e8f0; border-radius:12px; padding:6px 10px; font-size:0.68rem; color:var(--muted); box-shadow:0 4px 10px rgba(0,0,0,0.06); z-index:9; max-width:210px; }
     .corner-ad.hidden { display:none; }
-    nav { position:fixed; bottom:0; left:0; right:0; height:64px; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-top:1px solid #e2e8f0; display:flex; justify-content:space-around; align-items:center; z-index:10; }
-    nav button { background:none; color:var(--muted); font-size:0.75rem; padding:6px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    nav { position:fixed; bottom:0; left:0; right:0; height:64px; background:rgba(255,255,255,0.96); backdrop-filter:blur(10px); border-top:1px solid #e2e8f0; display:flex; justify-content:space-around; align-items:center; z-index:10; }
+    nav button { background:none; color:var(--muted); font-size:0.7rem; padding:4px; display:flex; flex-direction:column; align-items:center; gap:2px; }
     nav button.active { color:var(--primary-dark); font-weight:800; }
     .plan-card { border:2px solid #e2e8f0; border-radius:18px; padding:18px; margin-top:12px; background:var(--white); }
     .plan-card.highlight { border-color:var(--primary); background:#ecfdf5; }
@@ -77,41 +76,50 @@
   <div class="header-right">
     <span class="pts-pill" id="topPtsBadge" onclick="switchTab('home')">🏆 0 pts</span>
     <span class="badge" id="quotaBadge">3/3 usos</span>
-    <button class="pro-pill" id="topProBtn" onclick="switchTab('pro')">⭐ Ilimitado</button>
+    <button class="pro-pill" id="topProBtn" onclick="switchTab('pro')">⭐ Subscrever</button>
   </div>
 </header>
 <div class="container">
   <div id="screen-home" class="screen active">
     <div class="hero">
-      <div class="hero-tag">🌱 IA com Memória na Cozinha</div>
-      <h1>Aponta ao frigorífico. A IA vigia os prazos e cozinha por ti.</h1>
-      <p>Sessões de cozinha ao vivo de 15 minutos. Ganha +50 pts a cada 5 min a cozinhar e +250 pts por cada refeição aproveitada!</p>
-      <button class="hero-btn" onclick="openCameraTab()">📷 Abrir Câmara ao Vivo</button>
+      <span style="background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:12px; font-size:0.75rem; font-weight:700;">🌱 IA na Cozinha • Calorias Grátis</span>
+      <h1>Aponta ao frigorífico. A IA vigia prazos e cozinha por ti.</h1>
+      <p>15 min de câmara ao vivo por sessão + 2 fotos extra se o tempo acabar. O resumo da receita fica sempre visível até acabares!</p>
+      <button class="hero-btn" onclick="openCameraTab()">📷 Iniciar Sessão de Cozinha</button>
+    </div>
+
+    <!-- CARTÃO VISÍVEL PARA SUBSCREVER -->
+    <div class="upgrade-banner" id="homeProBanner" onclick="switchTab('pro')">
+      <div>
+        <strong style="font-size:0.9rem; color:#92400e;">⭐ Passa a Ilimitado (5x Pontos!)</strong>
+        <p style="font-size:0.76rem; color:#b45309;">Tempo ilimitado • Sem anúncios • +1.250 pts/refeição</p>
+      </div>
+      <span style="background:#f59e0b; color:#fff; padding:7px 11px; border-radius:10px; font-size:0.76rem; font-weight:800;">Ver Planos</span>
     </div>
 
     <div class="reward-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <div>
           <strong style="font-size:0.95rem; color:#92400e;">🎁 Loja de Pontos Viva</strong>
-          <p style="font-size:0.76rem; color:#b45309;">+50 pts a cada 5 min • +250 pts por refeição</p>
+          <p style="font-size:0.75rem; color:#b45309;" id="ptsRateLabel">Plano Grátis: +50 pts/5 min • +250 pts/refeição</p>
         </div>
         <span style="font-weight:900; font-size:1.1rem; color:#b45309;" id="homePtsDisplay">0 pts</span>
       </div>
       <div class="reward-item">
-        <div><strong style="font-size:0.82rem;">➕ +1 Sessão IA Extra</strong><p style="font-size:0.74rem; color:var(--muted);">Mais 15 min de câmara e voz esta semana</p></div>
+        <div><strong style="font-size:0.82rem;">➕ +1 Sessão IA Extra</strong><p style="font-size:0.74rem; color:var(--muted);">Mais 15 min de câmara + 2 fotos esta semana</p></div>
         <button class="btn-redeem" onclick="redeemItem('extra_use', 500)">500 pts</button>
       </div>
       <div class="reward-item">
-        <div><strong style="font-size:0.82rem;">👨‍🍳 Modo Chef Gourmet</strong><p style="font-size:0.74rem; color:var(--muted);">Receitas detalhadas com calorias e macros</p></div>
-        <button class="btn-redeem" onclick="redeemItem('gourmet', 1000)">1000 pts</button>
-      </div>
-      <div class="reward-item">
         <div><strong style="font-size:0.82rem;">🚫 7 Dias Sem Anúncios</strong><p style="font-size:0.74rem; color:var(--muted);">Remove o anúncio discreto por 1 semana</p></div>
-        <button class="btn-redeem" onclick="redeemItem('no_ads', 1500)">1500 pts</button>
+        <button class="btn-redeem" onclick="redeemItem('no_ads', 1200)">1200 pts</button>
       </div>
       <div class="reward-item">
-        <div><strong style="font-size:0.82rem;">⭐ 1 Mês Ilimitado Grátis</strong><p style="font-size:0.74rem; color:var(--muted);">Acesso total Pro durante 30 dias</p></div>
+        <div><strong style="font-size:0.82rem;">⭐ 1 Mês Ilimitado (5x Pontos)</strong><p style="font-size:0.74rem; color:var(--muted);">Tempo ilimitado + 5x pontos por 30 dias</p></div>
         <button class="btn-redeem" onclick="redeemItem('pro_month', 2500)">2500 pts</button>
+      </div>
+      <div class="reward-item">
+        <div><strong style="font-size:0.82rem;">🏷️ Descontos Parceiros (Em breve)</strong><p style="font-size:0.74rem; color:var(--muted);">Vales de supermercado ativados em breve</p></div>
+        <button class="btn-redeem" style="background:#cbd5e1;" disabled>Em breve</button>
       </div>
     </div>
 
@@ -123,21 +131,21 @@
 
   <div id="screen-scan" class="screen">
     <div class="timer-bar" id="timerBar">
-      <span>⏱️ Sessão IA: <span id="timerDisplay">15:00</span></span>
-      <span id="timerHint">A acumular +50 pts / 5 min</span>
+      <span id="timerStatusText">⏱️ Tempo: <span id="timerDisplay">15:00</span></span>
+      <span id="timerHint">+50 pts / 5 min</span>
     </div>
     <div class="camera-box" id="camBox">
       <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">⛶ Expandir</button>
       <video id="video" autoplay playsinline muted></video>
       <div class="ai-overlay" id="aiStatus">Aponta para os alimentos e fala ("fica de olho nos prazos" ou pede receitas).</div>
     </div>
-    <div class="detected-bar">
-      <h4>👁️ Histórico da Sessão (Mantém-se mesmo após os 15 min)</h4>
-      <div class="chips" id="detectedSideList"><span style="font-size:0.76rem; color:var(--muted);">Os alimentos detetados ficam guardados aqui...</span></div>
-    </div>
     <div class="controls">
       <button class="btn-voice" id="voiceBtn">🎙️ Falar</button>
       <button class="btn-primary" id="analyzeBtn">✨ Criar 2 Refeições (+250 pts)</button>
+    </div>
+    <div class="detected-bar">
+      <h4 style="font-size:0.78rem; color:var(--primary-dark);">📋 Resumo da Sessão (Mantém-se visível até acabares de cozinhar)</h4>
+      <div class="chips" id="detectedSideList"><span style="font-size:0.75rem; color:var(--muted);">Os alimentos e passos ficam guardados aqui...</span></div>
     </div>
     <div id="recipesContainer"></div>
   </div>
@@ -158,24 +166,24 @@
   </div>
 
   <div id="screen-pro" class="screen">
-    <h2>⭐ DespensaViva Ilimitado</h2>
-    <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Escolhe o teu plano em Euros e cozinha sem limites nem anúncios.</p>
+    <h2>⭐ Planos DespensaViva Ilimitado</h2>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Tempo ilimitado na câmara, zero anúncios e <strong>5x mais pontos</strong>!</p>
     <div class="plan-card">
       <h3>Plano Mensal</h3>
       <div class="price">4,99 € <span style="font-size:0.85rem; font-weight:400;">/ mês</span></div>
-      <p>• Sessões ilimitadas de 15 min todos os dias<br>• +250 pts por refeição + 50 pts / 5 min<br>• Zero anúncios</p>
+      <p>• <strong>Tempo ilimitado</strong> (sem limite de 15 min)<br>• <strong>5x Pontos</strong> (+250 pts/5 min e +1.250 pts/refeição)<br>• Zero anúncios + Calorias incluídas</p>
       <button class="btn-small" onclick="startCheckout('Mensal', '4,99 €')">Subscrever Mensal (4,99 €)</button>
     </div>
     <div class="plan-card highlight">
       <span class="badge">Poupa 33% • Mais escolhido</span>
       <h3 style="margin-top:8px;">Plano Anual</h3>
       <div class="price">39,99 € <span style="font-size:0.85rem; font-weight:400;">/ ano (3,33 €/mês)</span></div>
-      <p>• Tudo ilimitado durante 12 meses<br>• Modo Chef Gourmet incluído<br>• Zero anúncios</p>
+      <p>• <strong>Tempo ilimitado</strong> durante 12 meses<br>• <strong>5x Pontos</strong> em todas as sessões<br>• Zero anúncios</p>
       <button class="btn-small" onclick="startCheckout('Anual', '39,99 €')">Subscrever Anual (39,99 €)</button>
     </div>
     <div class="card" style="text-align:center; background:#f8fafc; margin-top:16px;">
       <p style="font-size:0.84rem; color:var(--text); font-weight:700;">🛡️ Garantia de Satisfação de 7 Dias</p>
-      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Podes cancelar a subscrição a qualquer momento e receber o <strong>reembolso total antes de completar 1 semana</strong> (7 dias) após a ativação.</p>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Podes cancelar a subscrição a qualquer momento e receber o <strong>reembolso total antes de completar 1 semana</strong> (7 dias).</p>
       <button style="margin-top:10px; background:#fee2e2; color:#b91c1c; padding:9px 14px; font-size:0.8rem; border-radius:10px; width:100%;" onclick="cancelPro()">Cancelar Subscrição / Pedir Reembolso</button>
     </div>
   </div>
@@ -185,21 +193,22 @@
 </div>
 <nav>
   <button class="active" id="tab-home" onclick="switchTab('home')"><span>🏠</span>Início</button>
-  <button id="tab-scan" onclick="openCameraTab()"><span>📷</span>Cozinha IA</button>
+  <button id="tab-scan" onclick="openCameraTab()"><span>📷</span>Câmara</button>
   <button id="tab-pantry" onclick="switchTab('pantry')"><span>🥫</span>Despensa</button>
   <button id="tab-shop" onclick="switchTab('shop')"><span>🛒</span>Compras</button>
+  <button id="tab-pro" onclick="switchTab('pro')" style="color:#b45309; font-weight:800;"><span>⭐</span>Planos</button>
 </nav>
 <canvas id="canvas" style="display:none;"></canvas>
 <script>
   const video = document.getElementById('video'), canvas = document.getElementById('canvas');
   const aiStatus = document.getElementById('aiStatus'), recipesContainer = document.getElementById('recipesContainer'), shopList = document.getElementById('shopList');
   let userSpeech = "", cameraStarted = false, logoClicks = 0;
-  let sessionSeconds = 900, timerInterval = null, sessionLocked = false, activeSeconds = 0;
+  let sessionSeconds = 900, timerInterval = null, emergencyPhotosLeft = 2, sessionLocked = false, activeSeconds = 0;
   let shoppingItems = JSON.parse(localStorage.getItem('dv_shop') || '[]');
   let pantryItems = JSON.parse(localStorage.getItem('dv_pantry') || '[]');
   let stats = JSON.parse(localStorage.getItem('dv_stats') || '{"meals":0,"money":0}');
   let points = parseInt(localStorage.getItem('dv_pts') || '0');
-  let perks = JSON.parse(localStorage.getItem('dv_perks') || '{"gourmet":false,"noAdsUntil":0}');
+  let noAdsUntil = parseInt(localStorage.getItem('dv_noads') || '0');
   const AFFILIATE_TAG = "";
 
   // Acesso Admin Secreto (5 cliques no logótipo -> PIN 162026)
@@ -207,56 +216,73 @@
     logoClicks++;
     if (logoClicks >= 5) {
       logoClicks = 0;
-      var pin = prompt("Modo Fundador — Insere o PIN de Administrador:");
+      var pin = prompt("Modo Fundador — PIN:");
       if (pin === "162026") {
         let q = getQuota(); q.isPro = !q.isPro;
         localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-        alert(q.isPro ? "✅ Modo Admin Pro ATIVADO!" : "Modo Admin desativado.");
+        alert(q.isPro ? "✅ Modo Pro 5x Pontos ATIVADO!" : "Modo Pro desativado.");
       }
     }
   };
 
+  function getMultiplier() { return getQuota().isPro ? 5 : 1; }
+
   function updatePointsUI() {
     localStorage.setItem('dv_pts', points);
+    var mult = getMultiplier();
     document.getElementById('topPtsBadge').textContent = '🏆 ' + points + ' pts';
     document.getElementById('homePtsDisplay').textContent = points + ' pts';
+    document.getElementById('ptsRateLabel').textContent = mult === 5
+      ? '⭐ Plano Pro (5x): +250 pts/5 min • +1.250 pts/refeição'
+      : 'Plano Grátis: +50 pts/5 min • +250 pts/refeição';
+    document.getElementById('analyzeBtn').textContent = '✨ Criar 2 Refeições (+' + (250 * mult) + ' pts)';
   }
 
   function redeemItem(type, cost) {
-    if (points < cost) { alert('Precisas de ' + cost + ' pts (tens ' + points + ' pts). Cozinha com a IA para ganhar mais!'); return; }
+    if (points < cost) { alert('Precisas de ' + cost + ' pts (tens ' + points + ' pts).'); return; }
     points -= cost; updatePointsUI();
     if (type === 'extra_use') {
       let q = getQuota(); q.usesLeft += 1; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-      alert('✅ +1 Sessão IA adicionada à tua conta!');
-    } else if (type === 'gourmet') {
-      perks.gourmet = true; localStorage.setItem('dv_perks', JSON.stringify(perks));
-      alert('👨‍🍳 Modo Chef Gourmet desbloqueado para sempre!');
+      alert('✅ +1 Sessão IA adicionada!');
     } else if (type === 'no_ads') {
-      perks.noAdsUntil = Date.now() + 604800000; localStorage.setItem('dv_perks', JSON.stringify(perks)); updateUIQuota();
-      alert('🚫 Anúncios removidos durante 7 dias!');
+      noAdsUntil = Date.now() + 604800000; localStorage.setItem('dv_noads', noAdsUntil); updateUIQuota();
+      alert('🚫 Anúncios removidos por 7 dias!');
     } else if (type === 'pro_month') {
-      let q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-      alert('⭐ 1 Mês de Plano Ilimitado ativado com os teus pontos!');
+      let q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); updatePointsUI();
+      alert('⭐ 1 Mês Ilimitado (5x Pontos) ativado!');
     }
   }
 
   function startSessionTimer() {
     if (timerInterval) return;
     timerInterval = setInterval(function() {
+      var isPro = getQuota().isPro, mult = getMultiplier();
+      activeSeconds++;
+      if (activeSeconds % 300 === 0) { points += (50 * mult); updatePointsUI(); }
+      if (isPro) {
+        document.getElementById('timerStatusText').textContent = '⭐ Tempo Ilimitado (Pro)';
+        document.getElementById('timerHint').textContent = '+250 pts / 5 min (5x)';
+        return;
+      }
       if (sessionSeconds > 0) {
-        sessionSeconds--; activeSeconds++;
-        if (activeSeconds % 300 === 0) { points += 50; updatePointsUI(); }
+        sessionSeconds--;
         var m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
         var s = String(sessionSeconds % 60).padStart(2, '0');
         document.getElementById('timerDisplay').textContent = m + ':' + s;
+      } else if (emergencyPhotosLeft > 0) {
+        document.getElementById('timerBar').classList.add('warn');
+        document.getElementById('timerStatusText').textContent = '📸 Tempo acabou! Restam ' + emergencyPhotosLeft + ' fotos';
+        document.getElementById('timerHint').textContent = 'Voz pausada';
+        document.getElementById('voiceBtn').disabled = true;
       } else if (!sessionLocked) {
         sessionLocked = true;
+        document.getElementById('timerBar').classList.remove('warn');
         document.getElementById('timerBar').classList.add('expired');
-        document.getElementById('timerHint').textContent = 'Tempo esgotado • Receita mantida abaixo';
+        document.getElementById('timerStatusText').textContent = '🔒 Sessão terminada';
+        document.getElementById('timerHint').textContent = 'Resumo mantido abaixo';
         document.getElementById('camBox').classList.add('locked');
-        document.getElementById('voiceBtn').disabled = true;
         document.getElementById('analyzeBtn').disabled = true;
-        aiStatus.innerHTML = '⏱️ <strong>Os 15 minutos terminaram!</strong> A câmara e a voz pararam, mas podes continuar a ler as receitas e ingredientes abaixo.';
+        aiStatus.innerHTML = '📋 <strong>Tempo e fotos esgotados!</strong> Continua a ver o resumo completo da tua comida abaixo até acabares.';
       }
     }, 1000);
   }
@@ -274,9 +300,14 @@
   }
   function updateUIQuota() {
     const q = getQuota(), badge = document.getElementById('quotaBadge'), ad = document.getElementById('adBanner'), topBtn = document.getElementById('topProBtn');
-    var hideAds = q.isPro || (perks.noAdsUntil > Date.now());
-    if (q.isPro) { badge.textContent = "Plano Ativo"; topBtn.textContent = "⭐ Membro Pro"; topBtn.style.animation = "none"; }
-    else { badge.textContent = q.usesLeft + "/3 usos"; topBtn.textContent = "⭐ Ilimitado"; topBtn.style.animation = "pulseGold 2s infinite"; }
+    var hideAds = q.isPro || (noAdsUntil > Date.now());
+    if (q.isPro) {
+      badge.textContent = "Pro 5x"; topBtn.textContent = "⭐ Membro Pro";
+      document.getElementById('homeProBanner').style.display = 'none';
+    } else {
+      badge.textContent = q.usesLeft + "/3 usos"; topBtn.textContent = "⭐ Subscrever";
+      document.getElementById('homeProBanner').style.display = 'flex';
+    }
     if (hideAds) ad.classList.add('hidden'); else ad.classList.remove('hidden');
   }
   function openCameraTab() {
@@ -289,7 +320,7 @@
   if (SR) {
     const rec = new SR(); rec.lang = 'pt-PT';
     const vb = document.getElementById('voiceBtn');
-    vb.onclick = function() { if (!sessionLocked) { rec.start(); vb.classList.add('listening'); vb.textContent = "A ouvir..."; } };
+    vb.onclick = function() { if (!sessionLocked && sessionSeconds > 0) { rec.start(); vb.classList.add('listening'); vb.textContent = "A ouvir..."; } };
     rec.onresult = function(e) {
       userSpeech = e.results[0][0].transcript; aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
       var isPantryCmd = /prazo|validade|olho|guarda|despensa|vigia/i.test(userSpeech);
@@ -300,16 +331,17 @@
   async function runAI(mode) {
     if (sessionLocked) return;
     const q = getQuota();
-    if (!q.isPro && q.usesLeft <= 0) { aiStatus.textContent = "🔒 Limite semanal atingido!"; switchTab('pro'); return; }
-    aiStatus.textContent = mode === 'pantry' ? "👁️ A ler alimentos e prazos de validade..." : "⏳ A criar 2 refeições com a câmara + despensa...";
+    if (!q.isPro && q.usesLeft <= 0 && sessionSeconds === 900) { aiStatus.textContent = "🔒 Limite semanal atingido!"; switchTab('pro'); return; }
+    if (!q.isPro && sessionSeconds <= 0 && emergencyPhotosLeft > 0) { emergencyPhotosLeft--; }
+    aiStatus.textContent = mode === 'pantry' ? "👁️ A ler prazos..." : "⏳ A criar 2 refeições (com calorias)...";
     canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
     const img = canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
     try {
-      const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: img, prompt: userSpeech, mode: mode, pantry: pantryItems }) });
+      const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: img, prompt: userSpeech + " (inclui estimativa de calorias por dose)", mode: mode, pantry: pantryItems }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      if (!q.isPro) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
+      if (!q.isPro && activeSeconds < 10) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
       if (data.detected && data.detected.length) {
         document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join('');
       }
@@ -317,12 +349,12 @@
         pantryItems = pantryItems.concat(data.items); localStorage.setItem('dv_pantry', JSON.stringify(pantryItems)); renderPantry();
         aiStatus.innerHTML = '✅ Guardados ' + data.items.length + ' itens na Despensa!';
       } else if (data.meals) {
-        points += 250; updatePointsUI();
+        var earned = 250 * getMultiplier(); points += earned; updatePointsUI();
         stats.meals += 2; stats.money += 6.50; localStorage.setItem('dv_stats', JSON.stringify(stats)); updateStats();
-        aiStatus.innerHTML = '✅ 2 Refeições criadas (+250 pts ganhos)!';
+        aiStatus.innerHTML = '✅ 2 Refeições criadas (+' + earned + ' pts)!';
         recipesContainer.innerHTML = data.meals.map(function(m) {
           var missingHtml = (m.missing && m.missing.length) ? '<div class="missing-tag">Falta: ' + m.missing.join(', ') + '</div><button class="btn-small" onclick=\'addMissing(' + JSON.stringify(m.missing) + ')\'>🛒 Comprar o que falta</button>' : '<div class="badge" style="margin-top:8px;">Tens tudo!</div>';
-          return '<div class="card"><h3>🍽️ ' + m.title + '</h3><p>' + m.steps + '</p>' + missingHtml + '</div>';
+          return '<div class="card"><span class="cal-badge">🔥 Calorias incluídas</span><h3>🍽️ ' + m.title + '</h3><p>' + m.steps + '</p>' + missingHtml + '</div>';
         }).join('');
       }
     } catch (err) { aiStatus.textContent = '⚠️ Falta configurar a chave AI_API_KEY no Vercel (' + err.message + ')'; }
@@ -330,8 +362,8 @@
   function renderPantry() {
     document.getElementById('pantryList').innerHTML = pantryItems.length ? pantryItems.map(function(p, i) {
       const c = p.days <= 2 ? '#ef4444' : (p.days <= 5 ? '#f59e0b' : '#10b981');
-      return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-left:5px solid ' + c + ';"><div><strong>' + p.name + '</strong><p>Validade estimada: ~' + p.days + ' dias</p></div><button style="background:#fee2e2;color:#ef4444;padding:6px 10px;" onclick="pantryItems.splice(' + i + ',1);localStorage.setItem(\'dv_pantry\',JSON.stringify(pantryItems));renderPantry()">✓</button></div>';
-    }).join('') : '<p style="margin-top:14px;color:var(--muted);">A memória está vazia. Aponta a câmara aos alimentos e diz <strong>"fica de olho nos prazos"</strong>!</p>';
+      return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-left:5px solid ' + c + ';"><div><strong>' + p.name + '</strong><p>Validade: ~' + p.days + ' dias</p></div><button style="background:#fee2e2;color:#ef4444;padding:6px 10px;" onclick="pantryItems.splice(' + i + ',1);localStorage.setItem(\'dv_pantry\',JSON.stringify(pantryItems));renderPantry()">✓</button></div>';
+    }).join('') : '<p style="margin-top:14px;color:var(--muted);">Aponta a câmara aos alimentos e diz <strong>"fica de olho nos prazos"</strong>!</p>';
   }
   function addMissing(items) { shoppingItems = [...new Set([...shoppingItems, ...items])]; localStorage.setItem('dv_shop', JSON.stringify(shoppingItems)); renderShop(); switchTab('shop'); }
   function openStore(store, item) {
@@ -356,13 +388,13 @@
     const btn = document.getElementById('tab-' + t); if (btn) btn.classList.add('active');
   }
   function startCheckout(plan, price) {
-    alert('💳 Checkout Seguro (' + plan + ' — ' + price + ')\n\nPara proteger a plataforma contra prejuízos, a ativação automática está bloqueada até ligares a tua conta Stripe aos 18 anos.\n\n(Dica: Se fores o fundador, toca 5 vezes no logótipo DespensaViva no topo).');
+    alert('💳 Checkout Seguro (' + plan + ' — ' + price + ')\n\nA ativação automática está protegida até ligares o Stripe aos 18 anos.\n(Modo Fundador: toca 5x no logótipo DespensaViva e usa o PIN 162026).');
   }
   function cancelPro() {
     let q = getQuota();
     if (!q.isPro) { alert('Não tens nenhuma subscrição ativa neste momento.'); return; }
-    q.isPro = false; q.usesLeft = 3; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-    alert('Subscrição cancelada! Voltaste ao plano gratuito (3/3 usos) e o reembolso de 7 dias foi registado.');
+    q.isPro = false; q.usesLeft = 3; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); updatePointsUI();
+    alert('Subscrição cancelada! Voltaste ao plano gratuito e o reembolso de 7 dias foi registado.');
     switchTab('home');
   }
   document.getElementById('analyzeBtn').onclick = function() { runAI('meals'); };
@@ -370,5 +402,3 @@
 </script>
 </body>
 </html>
-
-
