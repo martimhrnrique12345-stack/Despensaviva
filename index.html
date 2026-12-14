@@ -10,10 +10,17 @@
     :root { --bg:#f8fafc; --white:#ffffff; --border:#e2e8f0; --primary:#10b981; --primary-dark:#059669; --text:#0f172a; --muted:#64748b; --danger:#ef4444; }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     body { background:var(--bg); color:var(--text); padding-bottom:135px; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    .logo { font-weight:800; font-size:1.2rem; color:var(--primary-dark); display:flex; align-items:center; gap:6px; }
-    .badge { background:#ecfdf5; color:var(--primary-dark); padding:5px 11px; border-radius:20px; font-size:0.75rem; font-weight:700; border:1px solid #a7f3d0; cursor:pointer; }
-    .container { max-width:540px; margin:0 auto; padding:16px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; gap:8px; }
+    .logo { font-weight:800; font-size:1.18rem; color:var(--primary-dark); display:flex; align-items:center; gap:5px; }
+    .header-right { display:flex; align-items:center; gap:6px; }
+    .badge { background:#ecfdf5; color:var(--primary-dark); padding:5px 9px; border-radius:20px; font-size:0.72rem; font-weight:700; border:1px solid #a7f3d0; }
+    .pro-pill {
+      background:linear-gradient(135deg,#f59e0b 0%,#eab308 100%); color:#fff; padding:6px 12px; border-radius:20px;
+      font-size:0.76rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.35);
+      animation:pulseGold 2s infinite; display:flex; align-items:center; gap:4px;
+    }
+    @keyframes pulseGold { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+    .container { max-width:520px; margin:0 auto; padding:16px; }
     .screen { display:none; animation:fadeIn 0.25s ease; }
     .screen.active { display:block; }
     @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
@@ -31,23 +38,21 @@
     .card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px; margin-top:12px; }
     .card h3 { font-size:1rem; margin-bottom:4px; }
     .card p { font-size:0.86rem; color:var(--muted); line-height:1.4; }
-    /* Câmara Expansível + Lista ao Lado */
-    .cam-layout { display:flex; gap:10px; align-items:stretch; }
-    .camera-box { position:relative; flex:1.4; height:310px; background:#0f172a; border-radius:20px; overflow:hidden; transition:all 0.3s ease; }
+    .camera-box { position:relative; width:100%; height:320px; background:#0f172a; border-radius:20px; overflow:hidden; transition:all 0.3s ease; }
     .camera-box.expanded { position:fixed; inset:10px; height:calc(100vh - 90px); z-index:50; border-radius:22px; }
     video { width:100%; height:100%; object-fit:cover; }
     .expand-btn { position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.75); color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:0.78rem; font-weight:700; cursor:pointer; z-index:5; }
-    .side-detected { flex:1; background:var(--white); border:1px solid var(--border); border-radius:18px; padding:12px; display:flex; flex-direction:column; max-height:310px; overflow-y:auto; }
-    .side-detected h4 { font-size:0.8rem; color:var(--primary-dark); margin-bottom:8px; border-bottom:1px solid var(--border); padding-bottom:6px; }
-    .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.78rem; font-weight:700; padding:5px 8px; border-radius:8px; margin-bottom:6px; }
-    .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px; border-radius:12px; font-size:0.82rem; }
-    .controls { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
-    button { border:none; border-radius:14px; padding:12px 14px; font-weight:700; font-size:0.88rem; cursor:pointer; }
+    .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px 12px; border-radius:12px; font-size:0.84rem; }
+    .detected-bar { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin-top:10px; }
+    .detected-bar h4 { font-size:0.78rem; color:var(--primary-dark); margin-bottom:6px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.76rem; font-weight:700; padding:4px 9px; border-radius:8px; }
+    .controls { display:flex; gap:10px; margin-top:12px; }
+    button { border:none; border-radius:14px; padding:14px 16px; font-weight:700; font-size:0.92rem; cursor:pointer; }
     .btn-primary { background:var(--primary); color:#fff; flex:1; }
-    .btn-watch { background:#0f172a; color:#fff; flex:1; }
     .btn-voice { background:#ecfdf5; color:var(--primary-dark); border:1px solid #a7f3d0; }
     .btn-voice.listening { background:var(--danger); color:#fff; }
-    .btn-small { margin-top:10px; padding:9px 12px; font-size:0.82rem; width:100%; background:var(--primary); color:#fff; border-radius:10px; }
+    .btn-small { margin-top:10px; padding:10px 12px; font-size:0.85rem; width:100%; background:var(--primary); color:#fff; border-radius:10px; }
     .missing-tag { display:inline-block; background:#fef2f2; color:var(--danger); font-size:0.76rem; padding:3px 8px; border-radius:8px; margin-top:8px; font-weight:600; }
     .store-links { display:flex; gap:6px; margin-top:8px; }
     .store-btn { flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:0.76rem; font-weight:700; }
@@ -60,25 +65,28 @@
     nav button.active { color:var(--primary-dark); font-weight:800; }
     .plan-card { border:2px solid var(--border); border-radius:18px; padding:18px; margin-top:12px; background:var(--white); }
     .plan-card.highlight { border-color:var(--primary); background:#ecfdf5; }
-    .price { font-size:1.45rem; font-weight:800; color:var(--primary-dark); margin:4px 0; }
+    .price { font-size:1.5rem; font-weight:800; color:var(--primary-dark); margin:4px 0; }
   </style>
 </head>
 <body>
 <header>
   <div class="logo">🌿 DespensaViva</div>
-  <div class="badge" id="quotaBadge" onclick="switchTab('pro')">3/3 usos esta semana</div>
+  <div class="header-right">
+    <span class="badge" id="quotaBadge">3/3 usos</span>
+    <button class="pro-pill" id="topProBtn" onclick="switchTab('pro')">⭐ Ilimitado</button>
+  </div>
 </header>
 <div class="container">
   <div id="screen-home" class="screen active">
     <div class="hero">
       <div class="hero-tag">🌱 IA com Memória na Cozinha</div>
       <h1>Aponta ao frigorífico. A IA vigia os prazos e cozinha por ti.</h1>
-      <p>Sem escrever listas à mão: mostra os alimentos à câmara, pede para vigiar os prazos e cria receitas com o que está prestes a vencer.</p>
+      <p>Sem escrever listas à mão: mostra os alimentos à câmara, diz "fica de olho nos prazos" e cria receitas com o que está prestes a vencer.</p>
       <button class="hero-btn" onclick="openCameraTab()">📷 Abrir Câmara ao Vivo</button>
     </div>
     <div class="card">
       <h3>✨ Como funciona</h3>
-      <div class="step-row"><div class="step-num">1</div><div><strong>Mostra e fala ao vivo</strong><p>Diz "fica de olho nos prazos" ou pede sugestões de jantar.</p></div></div>
+      <div class="step-row"><div class="step-num">1</div><div><strong>Fala naturalmente ao vivo</strong><p>Diz "fica de olho nos prazos" ou pede sugestões para o jantar.</p></div></div>
       <div class="step-row"><div class="step-num">2</div><div><strong>Memória automática</strong><p>A IA guarda os produtos e validades na tua Despensa sozinha.</p></div></div>
       <div class="step-row"><div class="step-num">3</div><div><strong>Compra o que falta</strong><p>Abre direto no Continente ou Auchan para repor o cabaz.</p></div></div>
     </div>
@@ -89,29 +97,26 @@
   </div>
 
   <div id="screen-scan" class="screen">
-    <div class="cam-layout">
-      <div class="camera-box" id="camBox">
-        <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">⛶ Expandir</button>
-        <video id="video" autoplay playsinline muted></video>
-        <div class="ai-overlay" id="aiStatus">Aponta para os alimentos e escolhe uma ação abaixo.</div>
-      </div>
-      <div class="side-detected">
-        <h4>👁️ Visto pela IA</h4>
-        <div id="detectedSideList"><p style="font-size:0.75rem; color:var(--muted);">Aponta a câmara para listar alimentos...</p></div>
-      </div>
+    <div class="camera-box" id="camBox">
+      <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">⛶ Expandir</button>
+      <video id="video" autoplay playsinline muted></video>
+      <div class="ai-overlay" id="aiStatus">Aponta para os alimentos e fala ("fica de olho nos prazos" ou pede receitas).</div>
+    </div>
+    <div class="detected-bar">
+      <h4>👁️ Visto pela IA ao vivo</h4>
+      <div class="chips" id="detectedSideList"><span style="font-size:0.76rem; color:var(--muted);">Aponta a câmara para identificar alimentos...</span></div>
     </div>
     <div class="controls">
       <button class="btn-voice" id="voiceBtn">🎙️ Falar</button>
-      <button class="btn-watch" id="watchBtn">👁️ Vigiar Prazos</button>
-      <button class="btn-primary" id="analyzeBtn">✨ Criar 2 Refeições</button>
+      <button class="btn-primary" id="analyzeBtn">✨ Ver e Criar 2 Refeições</button>
     </div>
     <div id="recipesContainer"></div>
   </div>
 
   <div id="screen-pantry" class="screen">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <div><h2>🥫 Memória da Despensa</h2><p style="font-size:0.84rem; color:var(--muted);">Guardado pela câmara IA (a IA lembra-se disto nas receitas).</p></div>
-      <button style="background:#ecfdf5; color:var(--primary-dark); padding:8px 12px; font-size:0.8rem;" onclick="openCameraTab()">+ Ler Câmara</button>
+      <div><h2>🥫 Memória da Despensa</h2><p style="font-size:0.84rem; color:var(--muted);">Guardado quando dizes à IA para vigiar os prazos.</p></div>
+      <button style="background:#ecfdf5; color:var(--primary-dark); padding:8px 12px; font-size:0.8rem;" onclick="openCameraTab()">+ Câmara</button>
     </div>
     <div id="pantryList"></div>
   </div>
@@ -125,18 +130,19 @@
 
   <div id="screen-pro" class="screen">
     <h2>⭐ DespensaViva Ilimitado</h2>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Escolhe o teu plano em Euros e cozinha sem limites nem anúncios.</p>
     <div class="plan-card">
       <h3>Plano Mensal</h3>
-      <div class="price">4,99 $ <span style="font-size:0.85rem; font-weight:400;">/ mês</span></div>
-      <p>• Refeições e leitura de prazos ilimitadas • Zero anúncios</p>
-      <button class="btn-small" onclick="activatePro('Mensal')">Subscrever Mensal</button>
+      <div class="price">4,99 € <span style="font-size:0.85rem; font-weight:400;">/ mês</span></div>
+      <p>• Refeições e leitura de prazos ilimitadas<br>• Voz e câmara ao vivo sem restrições<br>• Zero anúncios</p>
+      <button class="btn-small" onclick="activatePro('Mensal')">Subscrever Mensal (4,99 €)</button>
     </div>
     <div class="plan-card highlight">
-      <span class="badge">Poupa 33%</span>
+      <span class="badge">Poupa 33% • Mais escolhido</span>
       <h3 style="margin-top:8px;">Plano Anual</h3>
-      <div class="price">39,99 $ <span style="font-size:0.85rem; font-weight:400;">/ ano (3,33 $/mês)</span></div>
-      <p>• Tudo ilimitado + memória completa • Zero anúncios</p>
-      <button class="btn-small" onclick="activatePro('Anual')">Subscrever Anual</button>
+      <div class="price">39,99 € <span style="font-size:0.85rem; font-weight:400;">/ ano (3,33 €/mês)</span></div>
+      <p>• Tudo ilimitado durante 12 meses<br>• Memória completa da despensa<br>• Zero anúncios</p>
+      <button class="btn-small" onclick="activatePro('Anual')">Subscrever Anual (39,99 €)</button>
     </div>
   </div>
 </div>
@@ -173,9 +179,16 @@
     return d;
   }
   function updateUIQuota() {
-    const q = getQuota(), badge = document.getElementById('quotaBadge'), ad = document.getElementById('adBanner');
-    if (q.isPro) { badge.textContent = "⭐ Ilimitado"; ad.classList.add('hidden'); }
-    else { badge.textContent = q.usesLeft + "/3 usos esta semana"; ad.classList.remove('hidden'); }
+    const q = getQuota(), badge = document.getElementById('quotaBadge'), ad = document.getElementById('adBanner'), topBtn = document.getElementById('topProBtn');
+    if (q.isPro) {
+      badge.textContent = "Plano Ativo";
+      topBtn.textContent = "⭐ Membro Pro";
+      topBtn.style.animation = "none";
+      ad.classList.add('hidden');
+    } else {
+      badge.textContent = q.usesLeft + "/3 usos";
+      ad.classList.remove('hidden');
+    }
   }
   function openCameraTab() {
     switchTab('scan');
@@ -191,7 +204,7 @@
     rec.onresult = function(e) {
       userSpeech = e.results[0][0].transcript;
       aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
-      var isPantryCmd = /prazo|validade|olho|guarda|despensa/i.test(userSpeech);
+      var isPantryCmd = /prazo|validade|olho|guarda|despensa|vigia/i.test(userSpeech);
       runAI(isPantryCmd ? 'pantry' : 'meals');
     };
     rec.onend = function() { vb.classList.remove('listening'); vb.textContent = "🎙️ Falar"; };
@@ -212,7 +225,7 @@
       if (!res.ok) throw new Error(data.error);
       if (!q.isPro) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
       if (data.detected && data.detected.length) {
-        document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<div class="det-item">✓ ' + d + '</div>'; }).join('');
+        document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join('');
       }
       if (mode === 'pantry' && data.items) {
         pantryItems = pantryItems.concat(data.items);
@@ -266,8 +279,8 @@
   }
   function activatePro(p) { const q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); alert('Plano ' + p + ' ativado!'); switchTab('home'); }
   document.getElementById('analyzeBtn').onclick = function() { runAI('meals'); };
-  document.getElementById('watchBtn').onclick = function() { runAI('pantry'); };
   updateUIQuota(); renderShop(); renderPantry(); updateStats();
 </script>
 </body>
 </html>
+
