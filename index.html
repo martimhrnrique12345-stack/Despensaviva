@@ -88,7 +88,6 @@
       <button class="hero-btn" onclick="openCameraTab()">📷 Iniciar Sessão de Cozinha</button>
     </div>
 
-    <!-- CARTÃO VISÍVEL PARA SUBSCREVER -->
     <div class="upgrade-banner" id="homeProBanner" onclick="switchTab('pro')">
       <div>
         <strong style="font-size:0.9rem; color:#92400e;">⭐ Passa a Ilimitado (5x Pontos!)</strong>
@@ -211,63 +210,49 @@
   let noAdsUntil = parseInt(localStorage.getItem('dv_noads') || '0');
   const AFFILIATE_TAG = "";
 
-  // Acesso Admin Secreto (5 cliques no logótipo -> PIN 162026)
-  document.getElementById('secretLogo').onclick = function() {
+  document.getElementById('secretLogo').onclick = async function() {
     logoClicks++;
     if (logoClicks >= 5) {
       logoClicks = 0;
-      var pin = prompt("Modo Fundador — PIN:");
-      if (pin === "162026") {
-        let q = getQuota(); q.isPro = !q.isPro;
-        localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-        alert(q.isPro ? "✅ Modo Pro 5x Pontos ATIVADO!" : "Modo Pro desativado.");
-      }
+      var pin = prompt("Acesso Restrito:");
+      if (!pin) return;
+      try {
+        const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify_pin', pin: pin }) });
+        if (res.ok) {
+          let q = getQuota(); q.isPro = !q.isPro;
+          localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); updatePointsUI();
+          alert(q.isPro ? "✅ Modo Fundador ATIVADO!" : "Modo Fundador desativado.");
+        } else { alert("❌ PIN incorreto."); }
+      } catch (e) { alert("Erro de ligação ao servidor."); }
     }
   };
 
   function getMultiplier() { return getQuota().isPro ? 5 : 1; }
-
   function updatePointsUI() {
     localStorage.setItem('dv_pts', points);
     var mult = getMultiplier();
     document.getElementById('topPtsBadge').textContent = '🏆 ' + points + ' pts';
     document.getElementById('homePtsDisplay').textContent = points + ' pts';
-    document.getElementById('ptsRateLabel').textContent = mult === 5
-      ? '⭐ Plano Pro (5x): +250 pts/5 min • +1.250 pts/refeição'
-      : 'Plano Grátis: +50 pts/5 min • +250 pts/refeição';
+    document.getElementById('ptsRateLabel').textContent = mult === 5 ? '⭐ Plano Pro (5x): +250 pts/5 min • +1.250 pts/refeição' : 'Plano Grátis: +50 pts/5 min • +250 pts/refeição';
     document.getElementById('analyzeBtn').textContent = '✨ Criar 2 Refeições (+' + (250 * mult) + ' pts)';
   }
-
   function redeemItem(type, cost) {
     if (points < cost) { alert('Precisas de ' + cost + ' pts (tens ' + points + ' pts).'); return; }
     points -= cost; updatePointsUI();
-    if (type === 'extra_use') {
-      let q = getQuota(); q.usesLeft += 1; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota();
-      alert('✅ +1 Sessão IA adicionada!');
-    } else if (type === 'no_ads') {
-      noAdsUntil = Date.now() + 604800000; localStorage.setItem('dv_noads', noAdsUntil); updateUIQuota();
-      alert('🚫 Anúncios removidos por 7 dias!');
-    } else if (type === 'pro_month') {
-      let q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); updatePointsUI();
-      alert('⭐ 1 Mês Ilimitado (5x Pontos) ativado!');
-    }
+    if (type === 'extra_use') { let q = getQuota(); q.usesLeft += 1; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); alert('✅ +1 Sessão IA adicionada!'); }
+    else if (type === 'no_ads') { noAdsUntil = Date.now() + 604800000; localStorage.setItem('dv_noads', noAdsUntil); updateUIQuota(); alert('🚫 Anúncios removidos por 7 dias!'); }
+    else if (type === 'pro_month') { let q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); updatePointsUI(); alert('⭐ 1 Mês Ilimitado (5x Pontos) ativado!'); }
   }
-
   function startSessionTimer() {
     if (timerInterval) return;
     timerInterval = setInterval(function() {
       var isPro = getQuota().isPro, mult = getMultiplier();
       activeSeconds++;
       if (activeSeconds % 300 === 0) { points += (50 * mult); updatePointsUI(); }
-      if (isPro) {
-        document.getElementById('timerStatusText').textContent = '⭐ Tempo Ilimitado (Pro)';
-        document.getElementById('timerHint').textContent = '+250 pts / 5 min (5x)';
-        return;
-      }
+      if (isPro) { document.getElementById('timerStatusText').textContent = '⭐ Tempo Ilimitado (Pro)'; document.getElementById('timerHint').textContent = '+250 pts / 5 min (5x)'; return; }
       if (sessionSeconds > 0) {
         sessionSeconds--;
-        var m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
-        var s = String(sessionSeconds % 60).padStart(2, '0');
+        var m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0'), s = String(sessionSeconds % 60).padStart(2, '0');
         document.getElementById('timerDisplay').textContent = m + ':' + s;
       } else if (emergencyPhotosLeft > 0) {
         document.getElementById('timerBar').classList.add('warn');
@@ -276,21 +261,14 @@
         document.getElementById('voiceBtn').disabled = true;
       } else if (!sessionLocked) {
         sessionLocked = true;
-        document.getElementById('timerBar').classList.remove('warn');
-        document.getElementById('timerBar').classList.add('expired');
-        document.getElementById('timerStatusText').textContent = '🔒 Sessão terminada';
-        document.getElementById('timerHint').textContent = 'Resumo mantido abaixo';
-        document.getElementById('camBox').classList.add('locked');
-        document.getElementById('analyzeBtn').disabled = true;
+        document.getElementById('timerBar').classList.remove('warn'); document.getElementById('timerBar').classList.add('expired');
+        document.getElementById('timerStatusText').textContent = '🔒 Sessão terminada'; document.getElementById('timerHint').textContent = 'Resumo mantido abaixo';
+        document.getElementById('camBox').classList.add('locked'); document.getElementById('analyzeBtn').disabled = true;
         aiStatus.innerHTML = '📋 <strong>Tempo e fotos esgotados!</strong> Continua a ver o resumo completo da tua comida abaixo até acabares.';
       }
     }, 1000);
   }
-
-  function toggleExpand() {
-    const box = document.getElementById('camBox'), btn = document.getElementById('expandBtn');
-    box.classList.toggle('expanded'); btn.textContent = box.classList.contains('expanded') ? '✕ Reduzir' : '⛶ Expandir';
-  }
+  function toggleExpand() { const box = document.getElementById('camBox'), btn = document.getElementById('expandBtn'); box.classList.toggle('expanded'); btn.textContent = box.classList.contains('expanded') ? '✕ Reduzir' : '⛶ Expandir'; }
   function updateStats() { document.getElementById('savedMeals').textContent = stats.meals; document.getElementById('savedMoney').textContent = stats.money.toFixed(2).replace('.', ',') + ' €'; }
   function getQuota() {
     const now = Date.now(), weekMs = 604800000;
@@ -301,31 +279,20 @@
   function updateUIQuota() {
     const q = getQuota(), badge = document.getElementById('quotaBadge'), ad = document.getElementById('adBanner'), topBtn = document.getElementById('topProBtn');
     var hideAds = q.isPro || (noAdsUntil > Date.now());
-    if (q.isPro) {
-      badge.textContent = "Pro 5x"; topBtn.textContent = "⭐ Membro Pro";
-      document.getElementById('homeProBanner').style.display = 'none';
-    } else {
-      badge.textContent = q.usesLeft + "/3 usos"; topBtn.textContent = "⭐ Subscrever";
-      document.getElementById('homeProBanner').style.display = 'flex';
-    }
+    if (q.isPro) { badge.textContent = "Pro 5x"; topBtn.textContent = "⭐ Membro Pro"; document.getElementById('homeProBanner').style.display = 'none'; }
+    else { badge.textContent = q.usesLeft + "/3 usos"; topBtn.textContent = "⭐ Subscrever"; document.getElementById('homeProBanner').style.display = 'flex'; }
     if (hideAds) ad.classList.add('hidden'); else ad.classList.remove('hidden');
   }
   function openCameraTab() {
     switchTab('scan'); startSessionTimer();
-    if (!cameraStarted && navigator.mediaDevices) {
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function(s) { video.srcObject = s; cameraStarted = true; }).catch(function() { aiStatus.textContent = "⚠️ Permite o acesso à câmara no navegador."; });
-    }
+    if (!cameraStarted && navigator.mediaDevices) { navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function(s) { video.srcObject = s; cameraStarted = true; }).catch(function() { aiStatus.textContent = "⚠️ Permite o acesso à câmara no navegador."; }); }
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR) {
     const rec = new SR(); rec.lang = 'pt-PT';
     const vb = document.getElementById('voiceBtn');
     vb.onclick = function() { if (!sessionLocked && sessionSeconds > 0) { rec.start(); vb.classList.add('listening'); vb.textContent = "A ouvir..."; } };
-    rec.onresult = function(e) {
-      userSpeech = e.results[0][0].transcript; aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
-      var isPantryCmd = /prazo|validade|olho|guarda|despensa|vigia/i.test(userSpeech);
-      runAI(isPantryCmd ? 'pantry' : 'meals');
-    };
+    rec.onresult = function(e) { userSpeech = e.results[0][0].transcript; aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...'; runAI(/prazo|validade|olho|guarda|despensa|vigia/i.test(userSpeech) ? 'pantry' : 'meals'); };
     rec.onend = function() { vb.classList.remove('listening'); vb.textContent = "🎙️ Falar"; };
   }
   async function runAI(mode) {
@@ -342,9 +309,7 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       if (!q.isPro && activeSeconds < 10) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
-      if (data.detected && data.detected.length) {
-        document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join('');
-      }
+      if (data.detected && data.detected.length) { document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<span class="det-item">✓ ' + d + '</span>'; }).join(''); }
       if (mode === 'pantry' && data.items) {
         pantryItems = pantryItems.concat(data.items); localStorage.setItem('dv_pantry', JSON.stringify(pantryItems)); renderPantry();
         aiStatus.innerHTML = '✅ Guardados ' + data.items.length + ' itens na Despensa!';
@@ -388,7 +353,7 @@
     const btn = document.getElementById('tab-' + t); if (btn) btn.classList.add('active');
   }
   function startCheckout(plan, price) {
-    alert('💳 Checkout Seguro (' + plan + ' — ' + price + ')\n\nA ativação automática está protegida até ligares o Stripe aos 18 anos.\n(Modo Fundador: toca 5x no logótipo DespensaViva e usa o PIN 162026).');
+    alert('💳 Checkout Seguro (' + plan + ' — ' + price + ')\n\nPagamentos online disponíveis em breve.');
   }
   function cancelPro() {
     let q = getQuota();
@@ -402,6 +367,3 @@
 </script>
 </body>
 </html>
-  function startCheckout(plan, price) {
-    alert('💳 Checkout Seguro (' + plan + ' — ' + price + ')\n\nPagamentos online disponíveis em breve.');
-  }
