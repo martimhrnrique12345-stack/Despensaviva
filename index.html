@@ -13,40 +13,46 @@
     header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
     .logo { font-weight:800; font-size:1.2rem; color:var(--primary-dark); display:flex; align-items:center; gap:6px; }
     .badge { background:#ecfdf5; color:var(--primary-dark); padding:5px 11px; border-radius:20px; font-size:0.75rem; font-weight:700; border:1px solid #a7f3d0; cursor:pointer; }
-    .container { max-width:480px; margin:0 auto; padding:16px; }
+    .container { max-width:540px; margin:0 auto; padding:16px; }
     .screen { display:none; animation:fadeIn 0.25s ease; }
     .screen.active { display:block; }
     @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
     .hero { background:linear-gradient(135deg,#059669 0%,#10b981 100%); color:#fff; border-radius:22px; padding:24px 20px; box-shadow:0 12px 24px rgba(16,185,129,0.22); }
     .hero-tag { display:inline-block; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:12px; font-size:0.75rem; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:1.5rem; line-height:1.25; margin-bottom:10px; }
+    .hero h1 { font-size:1.45rem; line-height:1.25; margin-bottom:10px; }
     .hero p { font-size:0.9rem; opacity:0.95; line-height:1.45; margin-bottom:18px; }
-    .hero-btn { background:#fff; color:var(--primary-dark); width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:1rem; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    .hero-btn { background:#fff; color:var(--primary-dark); width:100%; padding:14px; border-radius:14px; font-weight:800; font-size:1rem; border:none; cursor:pointer; }
     .step-row { display:flex; align-items:flex-start; gap:12px; margin-top:12px; }
     .step-num { background:#ecfdf5; color:var(--primary-dark); font-weight:800; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.85rem; border:1px solid #a7f3d0; }
     .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
     .stat-box { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:14px; text-align:center; }
     .stat-num { font-size:1.35rem; font-weight:800; color:var(--primary-dark); }
     .stat-label { font-size:0.78rem; color:var(--muted); margin-top:2px; }
-    .card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px; margin-top:12px; box-shadow:0 2px 6px rgba(0,0,0,0.02); }
+    .card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px; margin-top:12px; }
     .card h3 { font-size:1rem; margin-bottom:4px; }
     .card p { font-size:0.86rem; color:var(--muted); line-height:1.4; }
-    .camera-box { position:relative; width:100%; height:300px; background:#0f172a; border-radius:20px; overflow:hidden; }
+    /* Câmara Expansível + Lista ao Lado */
+    .cam-layout { display:flex; gap:10px; align-items:stretch; }
+    .camera-box { position:relative; flex:1.4; height:310px; background:#0f172a; border-radius:20px; overflow:hidden; transition:all 0.3s ease; }
+    .camera-box.expanded { position:fixed; inset:10px; height:calc(100vh - 90px); z-index:50; border-radius:22px; }
     video { width:100%; height:100%; object-fit:cover; }
-    .ai-overlay { position:absolute; bottom:12px; left:12px; right:12px; background:rgba(255,255,255,0.95); padding:12px; border-radius:14px; font-size:0.86rem; }
-    .controls { display:flex; gap:10px; margin-top:12px; }
-    button { border:none; border-radius:14px; padding:13px 16px; font-weight:700; font-size:0.92rem; cursor:pointer; }
+    .expand-btn { position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.75); color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:0.78rem; font-weight:700; cursor:pointer; z-index:5; }
+    .side-detected { flex:1; background:var(--white); border:1px solid var(--border); border-radius:18px; padding:12px; display:flex; flex-direction:column; max-height:310px; overflow-y:auto; }
+    .side-detected h4 { font-size:0.8rem; color:var(--primary-dark); margin-bottom:8px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .det-item { background:#ecfdf5; color:var(--primary-dark); font-size:0.78rem; font-weight:700; padding:5px 8px; border-radius:8px; margin-bottom:6px; }
+    .ai-overlay { position:absolute; bottom:10px; left:10px; right:10px; background:rgba(255,255,255,0.95); padding:10px; border-radius:12px; font-size:0.82rem; }
+    .controls { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+    button { border:none; border-radius:14px; padding:12px 14px; font-weight:700; font-size:0.88rem; cursor:pointer; }
     .btn-primary { background:var(--primary); color:#fff; flex:1; }
+    .btn-watch { background:#0f172a; color:#fff; flex:1; }
     .btn-voice { background:#ecfdf5; color:var(--primary-dark); border:1px solid #a7f3d0; }
     .btn-voice.listening { background:var(--danger); color:#fff; }
     .btn-small { margin-top:10px; padding:9px 12px; font-size:0.82rem; width:100%; background:var(--primary); color:#fff; border-radius:10px; }
     .missing-tag { display:inline-block; background:#fef2f2; color:var(--danger); font-size:0.76rem; padding:3px 8px; border-radius:8px; margin-top:8px; font-weight:600; }
     .store-links { display:flex; gap:6px; margin-top:8px; }
-    .store-btn { flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:0.76rem; font-weight:700; text-decoration:none; }
+    .store-btn { flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:0.76rem; font-weight:700; }
     .cont { background:#fee2e2; color:#b91c1c; }
     .auch { background:#fef3c7; color:#b45309; }
-    .input-row { display:flex; gap:8px; margin-top:12px; }
-    input, select { padding:11px; border:1px solid var(--border); border-radius:12px; font-size:0.9rem; background:var(--white); }
     .ad-banner { position:fixed; bottom:64px; left:0; right:0; background:#f1f5f9; border-top:1px solid var(--border); padding:6px 16px; font-size:0.74rem; color:var(--muted); display:flex; justify-content:space-between; z-index:9; }
     .ad-banner.hidden { display:none; }
     nav { position:fixed; bottom:0; left:0; right:0; height:64px; background:var(--white); border-top:1px solid var(--border); display:flex; justify-content:space-around; align-items:center; z-index:10; }
@@ -65,70 +71,55 @@
 <div class="container">
   <div id="screen-home" class="screen active">
     <div class="hero">
-      <div class="hero-tag">🌱 Inteligência Artificial na Cozinha</div>
-      <h1>Não deites comida fora. Cozinha com o que tens.</h1>
-      <p>A DespensaViva vê o interior do teu frigorífico ao vivo, ouve o que te apetece comer e cria receitas na hora para poupares dinheiro todos os meses.</p>
-      <button class="hero-btn" onclick="openCameraTab()">📷 Experimentar Câmara IA Agora</button>
+      <div class="hero-tag">🌱 IA com Memória na Cozinha</div>
+      <h1>Aponta ao frigorífico. A IA vigia os prazos e cozinha por ti.</h1>
+      <p>Sem escrever listas à mão: mostra os alimentos à câmara, pede para vigiar os prazos e cria receitas com o que está prestes a vencer.</p>
+      <button class="hero-btn" onclick="openCameraTab()">📷 Abrir Câmara ao Vivo</button>
     </div>
-
     <div class="card">
-      <h3>✨ Como funciona em 3 passos</h3>
-      <div class="step-row">
-        <div class="step-num">1</div>
-        <div><strong>Aponta e fala ao vivo</strong><p>Sem tirar fotos chatas: mostra os alimentos à câmara e diz o que queres.</p></div>
-      </div>
-      <div class="step-row">
-        <div class="step-num">2</div>
-        <div><strong>Recebe 2 refeições na hora</strong><p>A IA cria pratos práticos aproveitando primeiro o que está perto de estragar.</p></div>
-      </div>
-      <div class="step-row">
-        <div class="step-num">3</div>
-        <div><strong>Compra só o que falta</strong><p>Adiciona ingredientes em falta à lista e abre direto no Continente ou Auchan.</p></div>
-      </div>
+      <h3>✨ Como funciona</h3>
+      <div class="step-row"><div class="step-num">1</div><div><strong>Mostra e fala ao vivo</strong><p>Diz "fica de olho nos prazos" ou pede sugestões de jantar.</p></div></div>
+      <div class="step-row"><div class="step-num">2</div><div><strong>Memória automática</strong><p>A IA guarda os produtos e validades na tua Despensa sozinha.</p></div></div>
+      <div class="step-row"><div class="step-num">3</div><div><strong>Compra o que falta</strong><p>Abre direto no Continente ou Auchan para repor o cabaz.</p></div></div>
     </div>
-
     <div class="stats-grid">
       <div class="stat-box"><div class="stat-num" id="savedMoney">0,00 €</div><div class="stat-label">Poupança estimada</div></div>
       <div class="stat-box"><div class="stat-num" id="savedMeals">0</div><div class="stat-label">Refeições aproveitadas</div></div>
     </div>
-
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-      <div><h3>🚀 Usa 3x por semana grátis</h3><p>Ou desbloqueia acesso ilimitado sem anúncios.</p></div>
-      <button class="btn-primary" style="flex:none; padding:10px 14px;" onclick="switchTab('pro')">Ver Planos</button>
-    </div>
   </div>
 
   <div id="screen-scan" class="screen">
-    <div class="camera-box">
-      <video id="video" autoplay playsinline muted></video>
-      <div class="ai-overlay" id="aiStatus">Aponta para os alimentos e fala ou carrega no botão verde.</div>
+    <div class="cam-layout">
+      <div class="camera-box" id="camBox">
+        <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">⛶ Expandir</button>
+        <video id="video" autoplay playsinline muted></video>
+        <div class="ai-overlay" id="aiStatus">Aponta para os alimentos e escolhe uma ação abaixo.</div>
+      </div>
+      <div class="side-detected">
+        <h4>👁️ Visto pela IA</h4>
+        <div id="detectedSideList"><p style="font-size:0.75rem; color:var(--muted);">Aponta a câmara para listar alimentos...</p></div>
+      </div>
     </div>
     <div class="controls">
       <button class="btn-voice" id="voiceBtn">🎙️ Falar</button>
-      <button class="btn-primary" id="analyzeBtn">✨ Ver e Criar 2 Refeições</button>
+      <button class="btn-watch" id="watchBtn">👁️ Vigiar Prazos</button>
+      <button class="btn-primary" id="analyzeBtn">✨ Criar 2 Refeições</button>
     </div>
     <div id="recipesContainer"></div>
   </div>
 
   <div id="screen-pantry" class="screen">
-    <h2>🥫 A Minha Despensa</h2>
-    <p style="font-size:0.85rem; color:var(--muted);">Guarda o que tens em casa para não deixar passar a validade.</p>
-    <div class="input-row">
-      <input type="text" id="pantryName" placeholder="Ex: Iogurtes, Frango..." style="flex:1;" />
-      <select id="pantryDays">
-        <option value="2">2 dias</option>
-        <option value="5" selected>5 dias</option>
-        <option value="15">15 dias</option>
-      </select>
-      <button class="btn-primary" style="flex:none;" onclick="addPantry()">+</button>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div><h2>🥫 Memória da Despensa</h2><p style="font-size:0.84rem; color:var(--muted);">Guardado pela câmara IA (a IA lembra-se disto nas receitas).</p></div>
+      <button style="background:#ecfdf5; color:var(--primary-dark); padding:8px 12px; font-size:0.8rem;" onclick="openCameraTab()">+ Ler Câmara</button>
     </div>
     <div id="pantryList"></div>
   </div>
 
   <div id="screen-shop" class="screen">
     <h2>🛒 Lista de Compras</h2>
-    <p style="font-size:0.85rem; color:var(--muted);">Pesquisa direto no Continente ou Auchan com 1 clique.</p>
-    <button class="btn-primary" style="width:100%; margin-top:10px;" id="monthlyShopBtn">📅 Gerar Compras Económicas do Mês</button>
+    <p style="font-size:0.85rem; color:var(--muted);">Compra direto no Continente ou Auchan com 1 clique.</p>
+    <button class="btn-primary" style="width:100%; margin-top:10px;" id="monthlyShopBtn">🛒 Comprar Cabaz do Mês no Continente</button>
     <div id="shopList"></div>
   </div>
 
@@ -137,14 +128,14 @@
     <div class="plan-card">
       <h3>Plano Mensal</h3>
       <div class="price">4,99 $ <span style="font-size:0.85rem; font-weight:400;">/ mês</span></div>
-      <p>• Refeições ilimitadas • Voz ao vivo • Zero anúncios</p>
+      <p>• Refeições e leitura de prazos ilimitadas • Zero anúncios</p>
       <button class="btn-small" onclick="activatePro('Mensal')">Subscrever Mensal</button>
     </div>
     <div class="plan-card highlight">
       <span class="badge">Poupa 33%</span>
       <h3 style="margin-top:8px;">Plano Anual</h3>
       <div class="price">39,99 $ <span style="font-size:0.85rem; font-weight:400;">/ ano (3,33 $/mês)</span></div>
-      <p>• Tudo ilimitado + compras mensais • Zero anúncios</p>
+      <p>• Tudo ilimitado + memória completa • Zero anúncios</p>
       <button class="btn-small" onclick="activatePro('Anual')">Subscrever Anual</button>
     </div>
   </div>
@@ -167,7 +158,13 @@
   let shoppingItems = JSON.parse(localStorage.getItem('dv_shop') || '[]');
   let pantryItems = JSON.parse(localStorage.getItem('dv_pantry') || '[]');
   let stats = JSON.parse(localStorage.getItem('dv_stats') || '{"meals":0,"money":0}');
+  const AFFILIATE_TAG = "";
 
+  function toggleExpand() {
+    const box = document.getElementById('camBox'), btn = document.getElementById('expandBtn');
+    box.classList.toggle('expanded');
+    btn.textContent = box.classList.contains('expanded') ? '✕ Reduzir' : '⛶ Expandir';
+  }
   function updateStats() { document.getElementById('savedMeals').textContent = stats.meals; document.getElementById('savedMoney').textContent = stats.money.toFixed(2).replace('.', ',') + ' €'; }
   function getQuota() {
     const now = Date.now(), weekMs = 604800000;
@@ -191,57 +188,86 @@
     const rec = new SR(); rec.lang = 'pt-PT';
     const vb = document.getElementById('voiceBtn');
     vb.onclick = function() { rec.start(); vb.classList.add('listening'); vb.textContent = "A ouvir..."; };
-    rec.onresult = function(e) { userSpeech = e.results[0][0].transcript; aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...'; analyzeKitchen(); };
+    rec.onresult = function(e) {
+      userSpeech = e.results[0][0].transcript;
+      aiStatus.innerHTML = '🗣️ "' + userSpeech + '"...';
+      var isPantryCmd = /prazo|validade|olho|guarda|despensa/i.test(userSpeech);
+      runAI(isPantryCmd ? 'pantry' : 'meals');
+    };
     rec.onend = function() { vb.classList.remove('listening'); vb.textContent = "🎙️ Falar"; };
   }
-  async function analyzeKitchen() {
+  async function runAI(mode) {
     const q = getQuota();
     if (!q.isPro && q.usesLeft <= 0) { aiStatus.textContent = "🔒 Limite semanal atingido!"; switchTab('pro'); return; }
-    aiStatus.textContent = "⏳ A IA está a analisar os alimentos...";
+    aiStatus.textContent = mode === 'pantry' ? "👁️ A ler alimentos e prazos de validade..." : "⏳ A consultar memória da despensa e a criar 2 refeições...";
     canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
     const img = canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
     try {
-      const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: img, prompt: userSpeech }) });
+      const res = await fetch('/api/analyze', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: img, prompt: userSpeech, mode: mode, pantry: pantryItems })
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       if (!q.isPro) { q.usesLeft--; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); }
-      stats.meals += 2; stats.money += 6.50; localStorage.setItem('dv_stats', JSON.stringify(stats)); updateStats();
-      aiStatus.innerHTML = '✅ Detetado: <strong>' + data.detected.join(', ') + '</strong>';
-      recipesContainer.innerHTML = data.meals.map(function(m) {
-        var missingHtml = (m.missing && m.missing.length) ? '<div class="missing-tag">Falta: ' + m.missing.join(', ') + '</div><button class="btn-small" onclick=\'addMissing(' + JSON.stringify(m.missing) + ')\'>🛒 Comprar o que falta</button>' : '<div class="badge" style="margin-top:8px;">Tens tudo!</div>';
-        return '<div class="card"><h3>🍽️ ' + m.title + '</h3><p>' + m.steps + '</p>' + missingHtml + '</div>';
-      }).join('');
+      if (data.detected && data.detected.length) {
+        document.getElementById('detectedSideList').innerHTML = data.detected.map(function(d) { return '<div class="det-item">✓ ' + d + '</div>'; }).join('');
+      }
+      if (mode === 'pantry' && data.items) {
+        pantryItems = pantryItems.concat(data.items);
+        localStorage.setItem('dv_pantry', JSON.stringify(pantryItems));
+        renderPantry();
+        aiStatus.innerHTML = '✅ Guardados ' + data.items.length + ' itens na memória da Despensa!';
+      } else if (data.meals) {
+        stats.meals += 2; stats.money += 6.50; localStorage.setItem('dv_stats', JSON.stringify(stats)); updateStats();
+        aiStatus.innerHTML = '✅ Refeições criadas com a câmara + memória da despensa!';
+        recipesContainer.innerHTML = data.meals.map(function(m) {
+          var missingHtml = (m.missing && m.missing.length) ? '<div class="missing-tag">Falta: ' + m.missing.join(', ') + '</div><button class="btn-small" onclick=\'addMissing(' + JSON.stringify(m.missing) + ')\'>🛒 Comprar o que falta</button>' : '<div class="badge" style="margin-top:8px;">Tens tudo!</div>';
+          return '<div class="card"><h3>🍽️ ' + m.title + '</h3><p>' + m.steps + '</p>' + missingHtml + '</div>';
+        }).join('');
+      }
     } catch (err) { aiStatus.textContent = '⚠️ Falta configurar a chave AI_API_KEY no Vercel (' + err.message + ')'; }
-  }
-  function addPantry() {
-    const name = document.getElementById('pantryName').value.trim(), days = parseInt(document.getElementById('pantryDays').value);
-    if (!name) return;
-    pantryItems.push({ name: name, days: days }); localStorage.setItem('dv_pantry', JSON.stringify(pantryItems)); document.getElementById('pantryName').value = ''; renderPantry();
   }
   function renderPantry() {
     document.getElementById('pantryList').innerHTML = pantryItems.length ? pantryItems.map(function(p, i) {
       const c = p.days <= 2 ? '#ef4444' : (p.days <= 5 ? '#f59e0b' : '#10b981');
-      return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-left:5px solid ' + c + ';"><div><strong>' + p.name + '</strong><p>Vence em ~' + p.days + ' dias</p></div><button style="background:#fee2e2;color:#ef4444;padding:6px 10px;" onclick="pantryItems.splice(' + i + ',1);localStorage.setItem(\'dv_pantry\',JSON.stringify(pantryItems));renderPantry()">✓</button></div>';
-    }).join('') : '<p style="margin-top:12px;color:var(--muted);">Adiciona alimentos acima para vigiar a validade.</p>';
+      return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;border-left:5px solid ' + c + ';"><div><strong>' + p.name + '</strong><p>Validade estimada: ~' + p.days + ' dias</p></div><button style="background:#fee2e2;color:#ef4444;padding:6px 10px;" onclick="pantryItems.splice(' + i + ',1);localStorage.setItem(\'dv_pantry\',JSON.stringify(pantryItems));renderPantry()">✓</button></div>';
+    }).join('') : '<p style="margin-top:14px;color:var(--muted);">A memória está vazia. Aponta a câmara aos alimentos e diz <strong>"fica de olho nos prazos"</strong>!</p>';
   }
   function addMissing(items) { shoppingItems = [...new Set([...shoppingItems, ...items])]; localStorage.setItem('dv_shop', JSON.stringify(shoppingItems)); renderShop(); switchTab('shop'); }
-  document.getElementById('monthlyShopBtn').onclick = function() { shoppingItems = [...new Set([...shoppingItems, "Arroz", "Massa", "Ovos", "Peito de Frango", "Azeite", "Cebola", "Legumes"])]; localStorage.setItem('dv_shop', JSON.stringify(shoppingItems)); renderShop(); };
+  function openStore(store, item) {
+    var q = encodeURIComponent(item);
+    var p1 = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46);
+    var url = store === 'cont'
+      ? p1 + 'continente.pt' + String.fromCharCode(47,112,101,115,113,117,105,115,97,47,63,113,61) + q + AFFILIATE_TAG
+      : p1 + 'auchan.pt' + String.fromCharCode(47,112,116,47,112,101,115,113,117,105,115,97,63,113,61) + q + AFFILIATE_TAG;
+    window.open(url, '_blank');
+  }
+  document.getElementById('monthlyShopBtn').onclick = function() {
+    var cabaz = ["Arroz", "Massa", "Ovos", "Peito de Frango", "Azeite", "Cebola", "Legumes"];
+    shoppingItems = [...new Set([...shoppingItems, ...cabaz])];
+    localStorage.setItem('dv_shop', JSON.stringify(shoppingItems));
+    renderShop();
+    openStore('cont', 'cabaz essenciais');
+  };
   function renderShop() {
     shopList.innerHTML = shoppingItems.length ? shoppingItems.map(function(it, i) {
-      var q = encodeURIComponent(it);
-      return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + it + '</strong><button style="background:#fee2e2;color:#ef4444;padding:4px 8px;font-size:0.75rem;" onclick="shoppingItems.splice(' + i + ',1);localStorage.setItem(\'dv_shop\',JSON.stringify(shoppingItems));renderShop()">X</button></div><div class="store-links"><a class="store-btn cont" target="_blank" href="https://continente.pt' + q + '">🛒 Ver no Continente</a><a class="store-btn auch" target="_blank" href="https://auchan.pt' + q + '">🛒 Ver no Auchan</a></div></div>';
+      var safeIt = it.replace(/'/g, "\\'");
+      return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + it + '</strong><button style="background:#fee2e2;color:#ef4444;padding:4px 8px;font-size:0.75rem;" onclick="shoppingItems.splice(' + i + ',1);localStorage.setItem(\'dv_shop\',JSON.stringify(shoppingItems));renderShop()">X</button></div><div class="store-links"><button class="store-btn cont" onclick="openStore(\'cont\',\'' + safeIt + '\')">🛒 Comprar no Continente</button><button class="store-btn auch" onclick="openStore(\'auch\',\'' + safeIt + '\')">🛒 Comprar no Auchan</button></div></div>';
     }).join('') : '<p style="margin-top:12px;color:var(--muted);">A tua lista está vazia.</p>';
   }
   function switchTab(t) {
     document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-    document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
     document.getElementById('screen-' + t).classList.add('active');
     const btn = document.getElementById('tab-' + t);
     if (btn) btn.classList.add('active');
   }
   function activatePro(p) { const q = getQuota(); q.isPro = true; localStorage.setItem('dv_quota', JSON.stringify(q)); updateUIQuota(); alert('Plano ' + p + ' ativado!'); switchTab('home'); }
-  document.getElementById('analyzeBtn').onclick = analyzeKitchen; updateUIQuota(); renderShop(); renderPantry(); updateStats();
+  document.getElementById('analyzeBtn').onclick = function() { runAI('meals'); };
+  document.getElementById('watchBtn').onclick = function() { runAI('pantry'); };
+  updateUIQuota(); renderShop(); renderPantry(); updateStats();
 </script>
 </body>
 </html>
