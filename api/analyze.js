@@ -1,16 +1,26 @@
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
+
+  // Validação secreta do PIN de fundador no servidor
+  if (req.body.action === 'verify_pin') {
+    const validPin = process.env.ADMIN_PIN;
+    if (validPin && req.body.pin === validPin) {
+      return res.status(200).json({ ok: true });
+    }
+    return res.status(401).json({ ok: false });
+  }
+
   const apiKey = process.env.AI_API_KEY;
   if (!apiKey) return res.status(500).json({ error: 'Variável AI_API_KEY não configurada no Vercel.' });
 
   const { image, prompt, mode, pantry } = req.body;
   const pantryContext = (pantry && pantry.length) 
-    ? `Alimentos já guardados na despensa do utilizador (prioriza os que vencem mais cedo!): ${pantry.map(p => `${p.name} (${p.days} dias)`).join(', ')}.` 
+    ? `Alimentos guardados na despensa (prioriza os que vencem mais cedo!): ${pantry.map(p => `${p.name} (${p.days} dias)`).join(', ')}.` 
     : 'A despensa guardada está vazia.';
 
   const sys = mode === 'pantry'
-    ? `És um assistente de despensa. Analisa a imagem (alimentos ou rótulos de validade) e o pedido ("${prompt || 'Fica de olho nos prazos'}"). Estima ou lê os dias até expirar cada alimento visível. Responde APENAS em JSON válido: {"detected":["item 1"],"items":[{"name":"Nome do produto","days":5}]}`
-    : `És um chef anti-desperdício com memória. ${pantryContext} Analisa também a imagem atual e o pedido ("${prompt || 'Sugere 2 refeições'}"). Responde APENAS em JSON válido: {"detected":["ingrediente 1"],"meals":[{"title":"Refeição 1","steps":"Passos rápidos","missing":["opcional"]},{"title":"Refeição 2","steps":"Passos rápidos","missing":[]}]}`;
+    ? `És um assistente de despensa. Analisa a imagem e o pedido ("${prompt || 'Fica de olho nos prazos'}"). Estima ou lê os dias até expirar cada alimento. Responde APENAS em JSON válido: {"detected":["item 1"],"items":[{"name":"Nome do produto","days":5}]}`
+    : `És um chef anti-desperdício com memória. ${pantryContext} Analisa a imagem e o pedido ("${prompt || 'Sugere 2 refeições'}"). Inclui calorias estimadas por dose. Responde APENAS em JSON válido: {"detected":["ingrediente 1"],"meals":[{"title":"Refeição 1 (~450 kcal)","steps":"Passos rápidos","missing":["opcional"]},{"title":"Refeição 2 (~380 kcal)","steps":"Passos rápidos","missing":[]}]}`;
 
   try {
     const isGemini = apiKey.startsWith('AIza');
@@ -34,4 +44,3 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Erro ao processar imagem na IA.' });
   }
 }
-
